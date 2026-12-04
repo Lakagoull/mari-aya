@@ -1,0 +1,32 @@
+{
+ "corps": {
+  "w": 446,
+  "h": 1144
+ },
+ "tete": {
+  "x": 76,
+  "y": -15,
+  "w": 300,
+  "h": 300
+ },
+ "crane": {
+  "x": 130.49,
+  "y": 4.34,
+  "w": 192.77,
+  "h": 99.32,
+  "coupe": 91.93
+ },
+ "expressions": [
+  "repos",
+  "gauche",
+  "droite",
+  "haut",
+  "bas",
+  "haut_gauche",
+  "haut_droite",
+  "cligne",
+  "yeux_ciel",
+  "blasee",
+  "fachee"
+ ]
+}

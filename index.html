@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Candidatures ouvertes 💌 Poste : mari d'Aya</title>
+<meta name="description" content="Plateforme officielle de dépôt de candidature. CDI, période d'essai renouvelable indéfiniment.">
+<meta name="theme-color" content="#c86dd7">
+
+<!-- Aperçu Snap / Insta / WhatsApp : remplace l'adresse par celle du site en ligne (voir README) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Candidatures ouvertes 💌 Poste : mari d'Aya">
+<meta property="og:description" content="CDI, période d'essai renouvelable indéfiniment. Dépose ta candidature (si t'oses).">
+<meta property="og:url" content="https://lakagoull.github.io/mari-aya/">
+<meta property="og:image" content="https://lakagoull.github.io/mari-aya/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Candidatures ouvertes 💌 Poste : mari d'Aya">
+<meta name="twitter:image" content="https://lakagoull.github.io/mari-aya/og-image.jpg">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+
+<style>
+:root {
+  --rose: #ff5fa2; --rose-clair: #ffd1e4; --violet: #9b4dca; --violet-fonce: #4a1d5e; --encre: #2d1436;
+  --carte: rgba(255, 255, 255, 0.82); --ombre: 0 18px 50px -20px rgba(74, 29, 94, 0.45); --rayon: 22px;
+  font-family: 'DM Sans', system-ui, sans-serif; color: var(--encre); -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: linear-gradient(180deg, #fbe3f1 0%, #f1dcfb 50%, #fde6f0 100%); min-height: 100vh; overflow-x: hidden; }
+body.bloque { overflow: hidden; }
+h1, h2, h3, .btn, .badge { font-family: 'Fredoka', 'DM Sans', sans-serif; }
+img { max-width: 100%; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+[hidden] { display: none !important; }
+
+/* Boutons */
+.btn {
+  border: 0; cursor: pointer; font-size: 1.05rem; font-weight: 600; color: #fff;
+  padding: 0.85em 1.6em; border-radius: 999px; background: linear-gradient(135deg, var(--rose), var(--violet));
+  box-shadow: 0 10px 24px -10px rgba(155, 77, 202, 0.8); transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+  touch-action: manipulation;
+}
+.btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(155, 77, 202, 0.9); }
+.btn:active:not(:disabled) { transform: scale(0.97); }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* Chargement */
+#chargement {
+  position: fixed; inset: 0; z-index: 1000; display: grid; place-content: center; justify-items: center; gap: 18px;
+  background: linear-gradient(135deg, #ff8fc8, #b46be0); color: #fff; text-align: center; padding: 24px;
+  transition: opacity 0.6s, transform 0.6s;
+}
+#chargement.fini { opacity: 0; transform: scale(1.05); pointer-events: none; }
+.chargement-coeur { font-size: 64px; animation: battement 0.9s infinite; }
+@keyframes battement { 50% { transform: scale(1.18); } }
+#chargement p { font-family: 'Fredoka', sans-serif; font-size: clamp(1.1rem, 4vw, 1.5rem); margin: 0; min-height: 1.5em; }
+.entre { animation: entre 0.35s ease-out; }
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+.chargement-barre { width: min(260px, 70vw); height: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
+.chargement-barre span { display: block; width: 40%; height: 100%; background: #fff; border-radius: inherit; animation: barre 1.2s ease-in-out infinite; }
+@keyframes barre { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+
+/* Hero */
+#hero {
+  position: relative; height: 100vh; height: 100svh; min-height: 560px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 85%, rgba(255, 255, 255, 0.55), transparent 55%),
+              linear-gradient(160deg, #ff9fcf 0%, #e48ee0 45%, #9d6be0 100%);
+}
+.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+#calque3d { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ancre { position: absolute; left: 0; top: 0; will-change: transform; }
+.gros-coeur { font-size: 46px; line-height: 1; opacity: 0; transition: opacity 0.2s; filter: drop-shadow(0 0 14px rgba(255, 46, 77, 0.65)); }
+.boum {
+  translate: -50% -50%; width: max-content; max-width: 90vw; text-align: center;
+  font: 700 clamp(2rem, 8vw, 4.2rem)/1.05 'Fredoka', sans-serif; color: #fff;
+  -webkit-text-stroke: 3px #e0193f; paint-order: stroke fill;
+  text-shadow: 0 6px 0 #4a1d5e, 0 0 40px rgba(255, 95, 162, 0.9);
+  animation: boum 2.9s cubic-bezier(.2, 1.6, .4, 1) forwards;
+}
+@keyframes boum {
+  0% { scale: 0; rotate: -25deg; opacity: 0; }
+  12% { scale: 1.35; rotate: 6deg; opacity: 1; }
+  20% { scale: 0.92; rotate: -4deg; }
+  28%, 80% { scale: 1; rotate: -3deg; opacity: 1; }
+  32% { translate: -52% -50%; } 36% { translate: -48% -50%; } 40% { translate: -50% -50%; }
+  100% { scale: 1.15; rotate: -3deg; opacity: 0; }
+}
+.ancre > * { translate: -50% -50%; pointer-events: auto; }
+.hero-secours { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 72%; width: auto; }
+.hero-titre {
+  position: absolute; top: 0; left: 0; right: 0; padding: clamp(18px, 4vh, 44px) 20px 0;
+  text-align: center; color: #fff; pointer-events: none; text-shadow: 0 2px 18px rgba(74, 29, 94, 0.35);
+  transition: opacity 0.5s, transform 0.5s;
+}
+#hero.ouvert .hero-titre { opacity: 0; transform: translateY(-30px); }
+.badge {
+  display: inline-block; margin: 0 0 10px; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.25); backdrop-filter: blur(6px); padding: 6px 14px; border-radius: 99px; text-shadow: none;
+}
+.hero-titre h1 { margin: 0; font-size: clamp(1.7rem, 5.4vw, 3.4rem); line-height: 1.05; font-weight: 700; }
+.hero-titre h1 span { color: var(--violet-fonce); text-shadow: 0 2px 14px rgba(255, 255, 255, 0.45); }
+.sous-titre { margin: 8px 0 0; font-size: clamp(0.9rem, 2.4vw, 1.15rem); opacity: 0.95; }
+#refermer {
+  white-space: nowrap; position: absolute; bottom: max(24px, env(safe-area-inset-bottom)); left: 50%; z-index: 50;
+  transform: translate(-50%, 20px); opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.3s;
+}
+#hero.ouvert #refermer { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.defiler {
+  position: absolute; bottom: 18px; left: 50%; translate: -50% 0; width: 42px; height: 42px; border-radius: 50%;
+  display: grid; place-content: center; background: rgba(255, 255, 255, 0.35); color: #fff; text-decoration: none; font-size: 1.3rem;
+  animation: rebond 1.8s infinite; transition: opacity 0.3s;
+}
+#hero.ouvert .defiler { opacity: 0; pointer-events: none; }
+@keyframes rebond { 50% { transform: translateY(6px); } }
+
+/* Éléments posés dans la 3D */
+.indice {
+  white-space: nowrap; border: 0; cursor: pointer; font: 600 0.95rem 'Fredoka', sans-serif; color: var(--violet-fonce);
+  background: #fff; padding: 8px 14px; border-radius: 99px; box-shadow: var(--ombre); animation: indice 1.4s ease-in-out infinite;
+}
+@keyframes indice { 50% { transform: translateY(-7px) rotate(-2deg); } }
+#hero.ouvert .indice { display: none; }
+.reaction {
+  font: 700 1.5rem 'Fredoka', sans-serif; color: var(--violet-fonce); background: #fff; padding: 6px 14px;
+  border-radius: 18px 18px 4px 18px; box-shadow: var(--ombre); white-space: nowrap; animation: pop 0.35s cubic-bezier(.3, 1.6, .5, 1);
+}
+.pensee {
+  font: 600 clamp(0.85rem, 3.2vw, 1rem)/1.3 'Fredoka', sans-serif; color: #fff; white-space: normal;
+  width: max-content; max-width: min(240px, 80vw); text-align: center;
+  background: linear-gradient(135deg, #ff7eb6, #e05fae); border-radius: 20px 20px 4px 20px; padding: 10px 14px;
+}
+.a-gauche > .pensee { translate: -100% -50%; } /* sur ordinateur : à gauche de sa tête */
+.bulle {
+  width: clamp(120px, 34vw, 200px); border: 0; cursor: pointer;
+  font: 500 clamp(0.72rem, 2.6vw, 0.92rem)/1.25 'DM Sans', sans-serif; color: var(--encre);
+  background: rgba(255, 255, 255, 0.92); padding: 10px 12px; border-radius: 20px;
+  box-shadow: 0 8px 22px -8px rgba(74, 29, 94, 0.5), inset 0 -3px 0 rgba(255, 95, 162, 0.25);
+  animation: pop 0.45s cubic-bezier(.3, 1.6, .5, 1); user-select: none; touch-action: manipulation;
+}
+.bulle:hover { background: #fff; transform: scale(1.04); }
+.bulle.eclate { animation: eclate 0.38s ease-out forwards; pointer-events: none; }
+@keyframes pop { from { transform: scale(0); opacity: 0; } }
+@keyframes eclate {
+  40% { transform: scale(1.25); opacity: 1; filter: blur(0); box-shadow: 0 0 0 10px rgba(255, 95, 162, 0.4); }
+  to { transform: scale(1.6); opacity: 0; filter: blur(4px); box-shadow: 0 0 0 30px rgba(255, 95, 162, 0); }
+}
+.cerveau-vide {
+  white-space: nowrap; font: 600 0.9rem 'Fredoka', sans-serif; color: #fff; background: var(--violet);
+  padding: 6px 12px; border-radius: 99px; animation: pop 0.4s;
+}
+
+/* Sections */
+main { padding: 0 16px 40px; }
+.section { max-width: 920px; margin: 0 auto; padding: clamp(56px, 9vw, 96px) 0 0; }
+.section h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); margin: 0 0 6px; color: var(--violet-fonce); text-align: center; }
+.section h2 em { font-style: normal; color: var(--rose); }
+.intro { text-align: center; margin: 0 0 24px; opacity: 0.75; }
+.carte {
+  background: var(--carte); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--rayon); box-shadow: var(--ombre); padding: clamp(20px, 4vw, 34px);
+}
+.apparait { opacity: 0; transform: translateY(30px); transition: opacity 0.7s, transform 0.7s; }
+.apparait.visible { opacity: 1; transform: none; }
+
+/* Profil */
+.profil { display: grid; gap: 28px; margin-top: 26px; align-items: center; }
+@media (min-width: 820px) { .profil { grid-template-columns: 1.1fr 1fr; } }
+.polaroids { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.polaroid { margin: 0; background: #fff; padding: 8px 8px 10px; border-radius: 6px; box-shadow: 0 10px 26px -12px rgba(74, 29, 94, 0.5); rotate: var(--r); transition: rotate 0.3s, transform 0.3s; }
+.polaroid:hover { rotate: 0deg; transform: scale(1.05); z-index: 2; position: relative; }
+.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 3px; }
+.polaroid figcaption { font: 500 0.78rem/1.25 'Fredoka', sans-serif; text-align: center; margin-top: 7px; color: var(--violet-fonce); }
+.infos { margin: 0; display: grid; gap: 14px; }
+.infos div { display: grid; gap: 2px; }
+.infos dt { font: 600 0.8rem 'Fredoka', sans-serif; text-transform: uppercase; letter-spacing: 0.05em; color: var(--rose); }
+.infos dd { margin: 0; font-size: 1.02rem; }
+
+/* Jauge */
+.jauge { text-align: center; display: grid; gap: 16px; justify-items: center; }
+.jauge.tremble { animation: tremble 0.25s infinite; }
+@keyframes tremble { 20% { transform: translateX(-6px) rotate(-1deg); } 40% { transform: translateX(6px) rotate(1deg); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+.jauge-piste { position: relative; width: 100%; height: 44px; border-radius: 99px; background: #f3e1f5; overflow: hidden; box-shadow: inset 0 2px 6px rgba(74, 29, 94, 0.15); }
+.jauge-remplissage { width: 0; height: 100%; background: linear-gradient(90deg, #ffd166, var(--rose), #ff2e4d); border-radius: inherit; }
+.jauge-chiffre { position: absolute; inset: 0; display: grid; place-content: center; font: 700 1.2rem 'Fredoka', sans-serif; color: var(--violet-fonce); }
+.jauge-legende { margin: 0; min-height: 1.4em; font-weight: 500; }
+.jauge-legende.erreur-jauge { font: 700 1.15rem 'Fredoka', sans-serif; color: #e0193f; }
+
+/* Compatibilité */
+.compat-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.compat-form input { flex: 1 1 180px; }
+.compat-zone { min-height: 96px; display: grid; place-content: center; text-align: center; margin-top: 18px; }
+.compat-zone p { margin: 0 0 10px; font-weight: 500; }
+.mini-barre { width: min(280px, 70vw); height: 6px; border-radius: 99px; background: #f3e1f5; overflow: hidden; margin: 0 auto; }
+.mini-barre span { display: block; width: 0; height: 100%; background: var(--rose); transition: width 1s linear; }
+.compat-resultat { font: 600 clamp(1.1rem, 3.6vw, 1.4rem)/1.3 'Fredoka', sans-serif !important; color: var(--violet-fonce); animation: pop 0.5s cubic-bezier(.3, 1.6, .5, 1); }
+
+/* Fiche de poste */
+.fiche-entete { display: grid; gap: 8px; padding-bottom: 16px; border-bottom: 2px dashed #f0c6e0; }
+@media (min-width: 640px) { .fiche-entete { grid-template-columns: 1fr 1fr; } }
+.fiche h3 { margin: 18px 0 10px; color: var(--violet-fonce); }
+.conditions { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.conditions li { padding-left: 32px; position: relative; }
+.conditions li::before {
+  content: '✔'; position: absolute; left: 0; top: -1px; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--rose-clair); color: var(--rose); display: grid; place-content: center; font-size: 0.75rem;
+}
+.zone-fuite { position: relative; height: 190px; margin-top: 22px; border-radius: 16px; background: repeating-linear-gradient(45deg, #fff4fa, #fff4fa 12px, #fdeaf5 12px, #fdeaf5 24px); }
+#postuler {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%; max-width: 92%;
+  transition: left 0.35s cubic-bezier(.3, 1.5, .5, 1), top 0.35s cubic-bezier(.3, 1.5, .5, 1), transform 0.15s;
+}
+.fuite-texte { position: absolute; bottom: 8px; left: 0; right: 0; margin: 0; text-align: center; font: 500 0.9rem 'Fredoka', sans-serif; color: var(--violet); pointer-events: none; }
+
+/* Mode red flag : a forcé « Postuler » sans l'épreuve. 0,7 s par alternance, moins de 3 flashs par seconde (épilepsie) */
+#redflag { position: fixed; inset: 0; z-index: 9999; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; padding: 20px; color: #fff; animation: rf-alterne 0.7s steps(1) 6; background: rgba(224, 25, 63, 0.92); }
+#redflag.calme { animation: none; }
+@keyframes rf-alterne { 0% { background: rgba(224, 25, 63, 0.92); } 50% { background: rgba(25, 0, 10, 0.92); } }
+.rf-drapeaux { font-size: clamp(3rem, 12vw, 6rem); animation: grondement 0.5s 4; }
+.rf-titre { margin: 0; font: 700 clamp(3.5rem, 16vw, 9rem)/1 'Fredoka', sans-serif; letter-spacing: 0.04em; text-shadow: 0 0 30px rgba(255, 255, 255, 0.5); animation: pop 0.4s; }
+.rf-texte { margin: 0; font: 500 clamp(1.1rem, 4.5vw, 1.7rem)/1.35 'DM Sans', sans-serif; max-width: 640px; }
+.rf-texte strong { font: 700 1.4em 'Fredoka', sans-serif; }
+
+/* L'Épreuve */
+.epreuve { min-height: 380px; position: relative; }
+.ep-centre { text-align: center; display: grid; gap: 16px; justify-items: center; padding: 10px 0; }
+.ep-centre h3 { margin: 0; font-size: clamp(1.4rem, 4.5vw, 1.9rem); color: var(--violet-fonce); }
+.ep-centre p { margin: 0; font-size: 1.05rem; max-width: 520px; }
+.ep-haut { display: flex; justify-content: space-between; align-items: center; gap: 10px; font: 600 0.9rem 'Fredoka', sans-serif; color: var(--violet); margin-bottom: 10px; }
+.chrono { height: 8px; border-radius: 99px; background: #f3e1f5; overflow: hidden; margin-bottom: 18px; }
+.chrono span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ff2e4d, var(--rose), #ffd166); transform-origin: left; }
+.chrono.court span { animation: chrono 15s linear forwards; }
+@keyframes chrono { to { transform: scaleX(0); } }
+.ep-question { font: 600 clamp(1.15rem, 3.8vw, 1.45rem)/1.3 'Fredoka', sans-serif; margin: 0 0 16px; color: var(--encre); }
+.ep-choix { display: grid; gap: 10px; }
+@media (min-width: 640px) { .ep-choix { grid-template-columns: 1fr 1fr; } }
+.ep-choix button {
+  text-align: left; font: 500 1rem/1.3 'DM Sans', sans-serif; color: var(--encre); cursor: pointer;
+  background: #fff; border: 2px solid #ecd3ee; border-radius: 16px; padding: 14px 16px; transition: all 0.15s; touch-action: manipulation;
+}
+.ep-choix button:hover:not(:disabled) { border-color: var(--rose); transform: translateY(-2px); }
+.ep-choix button:disabled { cursor: default; }
+.ep-choix button.bon { border-color: #1fa463; background: #e3f8ec; }
+.ep-choix button.faux { border-color: #e0193f; background: #ffe3e8; }
+.ep-choix button.neutre { border-color: var(--violet); background: #f1e3fb; }
+.ep-retour { margin: 16px 0 0; padding: 12px 16px; border-radius: 16px; background: var(--rose-clair); color: var(--violet-fonce); font-weight: 500; animation: pop 0.35s; }
+.ep-retour strong { font-family: 'Fredoka', sans-serif; }
+.ep-suivant { display: flex; justify-content: flex-end; margin-top: 16px; }
+/* conversation : appli de messagerie générique (aucune marque) */
+.epreuve.mode-chat { padding: 18px; background: transparent; box-shadow: none; border: 0; }
+.chat-haut { display: flex; justify-content: space-between; font: 600 0.9rem 'Fredoka', sans-serif; color: var(--violet); max-width: 400px; margin: 0 auto 10px; }
+.tel {
+  width: min(400px, 100%); height: min(760px, calc(100svh - 110px)); margin: 0 auto; display: flex; flex-direction: column; overflow: hidden;
+  border: 10px solid #1d0a2b; border-radius: 46px; background: #f7eff9; box-shadow: 0 30px 60px rgba(74, 29, 94, 0.35); position: relative;
+}
+@media (max-width: 640px) {
+  .epreuve.mode-chat { padding: 0; }
+  .tel { border: 0; border-radius: 20px; height: calc(100svh - 70px); }
+}
+.tel-entete { display: flex; align-items: center; gap: 10px; padding: 14px 14px 10px; background: linear-gradient(135deg, #ff7eb6, var(--violet)); color: #fff; transition: background 0.8s; }
+.tel-entete img { width: 42px; height: 42px; border-radius: 50%; object-fit: cover; object-position: 50% 25%; border: 2px solid #fff; }
+.tel-nom { flex: 1; min-width: 0; font: 600 1.05rem 'Fredoka', sans-serif; line-height: 1.15; }
+.tel-statut { display: block; font: 400 0.78rem 'DM Sans', sans-serif; opacity: 0.9; }
+.tel-son { background: rgba(255, 255, 255, 0.2); border: 0; color: #fff; width: 36px; height: 36px; border-radius: 50%; font-size: 1rem; cursor: pointer; }
+.tel-fil { flex: 1; overflow-y: auto; padding: 12px 12px 18px; display: flex; flex-direction: column; gap: 4px; overscroll-behavior: contain;
+  background: radial-gradient(circle at 20% 10%, rgba(255, 95, 162, 0.08), transparent 40%), radial-gradient(circle at 80% 70%, rgba(155, 77, 202, 0.08), transparent 40%), #f7eff9; }
+.bulle-msg { position: relative; max-width: 80%; padding: 7px 11px 5px; border-radius: 18px; font-size: 0.95rem; line-height: 1.32; animation: pop 0.25s; overflow-wrap: anywhere; }
+.bulle-msg .meta { display: block; text-align: right; font-size: 0.68rem; opacity: 0.65; margin-top: 2px; white-space: nowrap; }
+.elle { align-self: flex-start; background: #fff; color: var(--encre); border-bottom-left-radius: 5px; box-shadow: 0 1px 2px rgba(74, 29, 94, 0.1); }
+.moi { align-self: flex-end; background: linear-gradient(135deg, var(--rose), var(--violet)); color: #fff; border-bottom-right-radius: 5px; margin-top: 6px; }
+.moi.action { font-style: italic; background: #fff; color: var(--violet); border: 2px dashed var(--violet); }
+.coches { margin-left: 4px; letter-spacing: -3px; color: rgba(255, 255, 255, 0.75); transition: color 0.3s; }
+.moi.action .coches { color: #b9a3c4; }
+.coches.vu { color: #ffe36e; } .moi.action .coches.vu { color: var(--violet); }
+.reac-emoji { position: absolute; bottom: -12px; left: -8px; background: #fff; border-radius: 99px; padding: 1px 5px; font-size: 0.95rem; box-shadow: 0 2px 6px rgba(74, 29, 94, 0.25); animation: pop 0.35s cubic-bezier(.2, 1.8, .4, 1); font-style: normal; }
+.moi:has(.reac-emoji) { margin-bottom: 12px; }
+.date-sep { align-self: center; margin: 14px 0 4px; background: rgba(74, 29, 94, 0.1); color: var(--violet-fonce); font: 600 0.75rem 'Fredoka', sans-serif; padding: 4px 12px; border-radius: 99px; }
+.contexte { align-self: center; text-align: center; font-style: italic; color: #8a7593; font-size: 0.85rem; max-width: 88%; margin-bottom: 6px; }
+.systeme { align-self: center; text-align: center; background: #fff7d6; color: #6b5414; font-size: 0.82rem; padding: 6px 12px; border-radius: 12px; max-width: 90%; margin: 6px 0; animation: pop 0.3s; }
+.systeme.bloque { background: #ffe1e6; color: #b0102f; font-weight: 700; }
+.ecrit-bulle { align-self: flex-start; background: #fff; border-radius: 18px; border-bottom-left-radius: 5px; padding: 11px 14px; }
+.ecrit-bulle i { display: inline-block; width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; background: #a98bb3; animation: points 1s infinite; }
+.ecrit-bulle i:nth-child(2) { animation-delay: 0.15s; } .ecrit-bulle i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes points { 50% { transform: translateY(-4px); opacity: 0.5; } }
+.pave-texte { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.pave.ouvert .pave-texte { display: block; }
+.lire-suite { background: none; border: 0; padding: 2px 0 0; color: var(--violet); font: 600 0.85rem 'DM Sans', sans-serif; cursor: pointer; }
+.tel-reponses { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; padding: 8px 10px; background: #fff; border-top: 1px solid #efe0f2; min-height: 52px; }
+.tel-reponses button {
+  font: 500 0.88rem/1.25 'DM Sans', sans-serif; text-align: left; color: var(--violet-fonce); cursor: pointer; touch-action: manipulation;
+  background: #fdf1f8; border: 2px solid var(--rose); border-radius: 18px; border-bottom-right-radius: 5px; padding: 7px 11px; max-width: 100%; animation: pop 0.25s;
+}
+.tel-reponses button:hover { background: var(--rose-clair); }
+.tel-reponses button.continuer { background: linear-gradient(135deg, var(--rose), var(--violet)); color: #fff; border: 0; font-weight: 700; }
+.clavier { background: #e9dcee; padding: 6px 4px 10px; display: grid; gap: 5px; }
+.clavier div { display: flex; justify-content: center; gap: 4px; }
+.clavier span { flex: 0 1 30px; height: 28px; border-radius: 6px; background: #fff; display: grid; place-content: center; font-size: 0.75rem; color: #b9a3c4; box-shadow: 0 1px 0 #c9b6d1; }
+.clavier .espace { flex-basis: 150px; }
+@media (max-height: 700px) { .clavier { display: none; } }
+/* boss final */
+#ombre { position: fixed; inset: 0; background: #12001c; opacity: 0; pointer-events: none; transition: opacity 1.2s; z-index: 400; }
+#ombre.actif { opacity: 0.82; }
+.epreuve.boss { z-index: 401; }
+.epreuve.boss .tel { box-shadow: 0 0 70px rgba(255, 46, 77, 0.6); animation: grondement 0.5s 2; }
+.epreuve.boss .tel-entete { background: linear-gradient(135deg, #e0193f, #7a0a24); }
+.epreuve.boss .chat-haut { color: #ffd166; }
+@keyframes grondement { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.canard { position: fixed; bottom: 18%; left: -80px; font-size: 56px; z-index: 9999; pointer-events: none; animation: canard 3.2s linear forwards; }
+.canard span { display: inline-block; transform: scaleX(-1); animation: dandine 0.4s infinite alternate; }
+@keyframes canard { to { left: calc(100vw + 80px); } }
+@keyframes dandine { to { rotate: 10deg; } }
+/* score + message final */
+.score-rond { width: 150px; height: 150px; border-radius: 50%; display: grid; place-content: center; font: 700 2.6rem 'Fredoka', sans-serif; color: var(--violet-fonce); background: conic-gradient(var(--rose) calc(var(--p) * 1%), #f3e1f5 0); position: relative; }
+.score-rond::before { content: ''; position: absolute; inset: 12px; border-radius: 50%; background: #fff; }
+.score-rond span { position: relative; }
+.verdict { font: 600 1.2rem/1.35 'Fredoka', sans-serif !important; color: var(--violet-fonce); }
+.citation { margin: 10px 0 0; padding: 22px 26px; border-left: 6px solid var(--rose); background: #fff4fa; border-radius: 0 18px 18px 0; text-align: left; max-width: 520px; width: 100%; }
+.citation p { margin: 0; font: 700 clamp(2rem, 8vw, 3rem)/1.1 'Fredoka', sans-serif; color: var(--violet-fonce); max-width: none; }
+.citation footer { margin-top: 10px; font-style: italic; color: var(--violet); }
+.citation-titre { font: 600 0.8rem 'Fredoka', sans-serif; text-transform: uppercase; letter-spacing: 0.06em; color: var(--rose); }
+.verrou { text-align: center; display: grid; gap: 12px; justify-items: center; padding: 24px 0; }
+.verrou-icone { font-size: 48px; }
+.verrou p { margin: 0; font-size: 1.05rem; }
+
+/* Formulaire */
+#form { display: grid; gap: 16px; }
+.grille { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+@media (min-width: 720px) { .grille { grid-template-columns: repeat(4, 1fr); } }
+.champ { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.champ label, .champ legend { font-weight: 600; font-size: 0.95rem; padding: 0; }
+input, textarea {
+  font: inherit; font-size: 16px; /* évite le zoom auto sur iPhone */
+  width: 100%; padding: 12px 14px; border: 2px solid #ecd3ee; border-radius: 14px; background: #fff; color: var(--encre);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+textarea { resize: vertical; min-height: 84px; }
+input:focus, textarea:focus { outline: none; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(155, 77, 202, 0.15); }
+.invalide input, .invalide textarea { border-color: #e0193f; }
+.erreur { color: #e0193f; font-size: 0.85rem; }
+input[type='range'] { padding: 0; border: 0; accent-color: var(--rose); height: 28px; box-shadow: none; }
+.choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.choix label { cursor: pointer; padding: 9px 16px; border-radius: 99px; border: 2px solid #ecd3ee; background: #fff; font-weight: 500; transition: all 0.15s; }
+.choix label:has(input:checked) { border-color: var(--rose); background: var(--rose-clair); color: var(--violet-fonce); }
+.choix input { position: absolute; opacity: 0; width: 1px; }
+.choix label:has(input:focus-visible) { outline: 3px solid var(--violet); outline-offset: 2px; }
+.case { display: flex; gap: 10px; align-items: center; font-weight: 500; cursor: pointer; }
+.case input { width: 22px; height: 22px; accent-color: var(--rose); flex: none; }
+.alerte { margin: 0; padding: 12px 16px; border-radius: 14px; background: #ffe3e8; color: #a3102c; font-weight: 500; }
+#envoyer { justify-self: center; font-size: 1.15rem; }
+.pot-de-miel { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.merci { text-align: center; padding: 30px 0; animation: pop 0.5s; }
+.merci-icone { font-size: 64px; }
+.merci h3 { font-size: 1.8rem; margin: 10px 0 6px; color: var(--violet-fonce); }
+.merci p { margin: 0; font-size: 1.1rem; }
+
+.pied { text-align: center; font-size: 0.85rem; opacity: 0.7; padding: 30px 16px 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body class="bloque">
+
+<div id="chargement" role="status" aria-live="polite">
+  <div class="chargement-coeur">💗</div>
+  <p class="entre">Chargement de ses standards…</p>
+  <div class="chargement-barre"><span></span></div>
+</div>
+
+<section id="hero" aria-label="Aya en 3D">
+  <div id="calque3d">
+    <div class="ancre" id="ancre-indice"><button class="indice" id="indice">Clique sur sa tête 👆</button></div>
+  </div>
+  <header class="hero-titre">
+    <p class="badge">Recrutement en cours · 1 poste</p>
+    <h1>Candidatures ouvertes 💌<br><span>Poste : mari d'Aya</span></h1>
+    <p class="sous-titre">CDI, période d'essai renouvelable indéfiniment</p>
+  </header>
+  <button class="btn" id="refermer">Refermer le crâne 🧠</button>
+  <a href="#profil" class="defiler" aria-label="Voir la suite">↓</a>
+</section>
+
+<main>
+  <section id="profil" class="section">
+    <h2 class="apparait">Profil de la candidate… <em>pardon, de la recruteuse</em></h2>
+    <div class="profil">
+      <div class="polaroids apparait">
+        <figure class="polaroid" style="--r:-4deg"><img src="photos/avatar-1.jpg" alt="Aya en 3D, selfie dans l'ascenseur" loading="lazy"><figcaption>Selfie ascenseur réglementaire</figcaption></figure>
+        <figure class="polaroid" style="--r:3deg"><img src="photos/avatar-2.jpg" alt="Aya en 3D, cachée derrière un livre" loading="lazy"><figcaption>Mystérieuse, comme ses réponses</figcaption></figure>
+        <figure class="polaroid" style="--r:-2deg"><img src="photos/avatar-3.jpg" alt="Aya en 3D, portrait en noir et blanc" loading="lazy"><figcaption>Le regard quand tu dis « je suis pas comme les autres »</figcaption></figure>
+        <figure class="polaroid" style="--r:5deg"><img src="photos/avatar-4.jpg" alt="Aya en 3D, selfie bisou en hijab noir" loading="lazy"><figcaption>Elle t'a déjà jugé. Gentiment.</figcaption></figure>
+      </div>
+      <dl class="carte infos apparait">
+        <div><dt>Prénom</dt><dd>Aya</dd></div>
+        <div><dt>Statut</dt><dd>Célibataire (pas faute de candidats, faute de candidats à la hauteur)</dd></div>
+        <div><dt>Langues</dt><dd>Français, marocain, anglais à l'américaine, sarcasme, vocaux de 4 minutes</dd></div>
+        <div><dt>Talent caché</dt><dd>Détecte un red flag à 300 mètres, même de dos, et les gays refoulés au premier regard</dd></div>
+        <div><dt>Points forts</dt><dd>Drôle, loyale, magnifique (tu as vu les photos)</dd></div>
+        <div><dt>Point faible</dt><dd>Toi, peut-être. On verra.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="apparait">Jauge de complexité</h2>
+    <p class="intro">Outil scientifique de mesure. Calibré sur 0 cas réussi.</p>
+    <div class="carte jauge apparait" id="jauge">
+      <div class="jauge-piste" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="jauge-remplissage"></div>
+        <span class="jauge-chiffre">0 %</span>
+      </div>
+      <p class="jauge-legende" aria-live="polite">&nbsp;</p>
+      <button class="btn" id="jauge-btn">Elle est compliquée ?</button>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="apparait">Test de compatibilité</h2>
+    <p class="intro">Algorithme breveté, validé par ses copines.</p>
+    <div class="carte apparait">
+      <form class="compat-form" id="compat-form">
+        <label for="compat-prenom" class="sr-only">Ton prénom</label>
+        <input id="compat-prenom" placeholder="Ton prénom" maxlength="30" autocomplete="given-name">
+        <button class="btn" id="compat-btn" disabled>Analyser</button>
+      </form>
+      <div class="compat-zone" id="compat-zone" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 class="apparait">Fiche de poste</h2>
+    <div class="carte fiche apparait">
+      <div class="fiche-entete">
+        <div><strong>Intitulé :</strong> Mari d'Aya (pas copain, mari)</div>
+        <div><strong>Contrat :</strong> CDI (période d'essai : à vie)</div>
+        <div><strong>Lieu :</strong> Là où elle a envie de manger</div>
+        <div><strong>Salaire :</strong> Son sourire (et tu paies l'addition)</div>
+      </div>
+      <h3>Conditions requises</h3>
+      <ul class="conditions">
+        <li>Répondre en moins de 4 minutes</li>
+        <li>Savoir deviner quand « rien » veut dire « quelque chose »</li>
+        <li>Accepter de partager ses frites sans qu'elle partage les siennes</li>
+        <li>Mesurer plus de 1m80 (négociable : non)</li>
+        <li>Connaître la différence entre « je suis fatiguée » et « je suis fatiguée de toi »</li>
+        <li>Ne jamais dire « calme-toi »</li>
+      </ul>
+      <div class="zone-fuite" id="zone-fuite">
+        <button class="btn" id="postuler">Postuler</button>
+        <p class="fuite-texte" id="fuite-texte"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="epreuve" class="section">
+    <h2 class="apparait">L'Épreuve</h2>
+    <p class="intro">Obligatoire avant de postuler. Aucune dérogation, même pour les grands.</p>
+    <div class="carte epreuve apparait" id="epreuve-carte" aria-live="polite"></div>
+  </section>
+
+  <section id="candidature" class="section">
+    <h2 class="apparait">Dépôt de candidature</h2>
+    <p class="intro">Toute candidature incomplète sera lue quand même, puis jugée.</p>
+    <div class="carte" id="carte-form">
+      <div class="verrou" id="verrou">
+        <div class="verrou-icone">🔒</div>
+        <p>Le formulaire s'ouvre seulement quand tu as terminé <strong>L'Épreuve</strong>.</p>
+        <a class="btn" href="#epreuve">Passer l'épreuve</a>
+      </div>
+      <form id="form" novalidate hidden>
+        <!-- honeypot : invisible pour les humains, les robots le remplissent -->
+        <div class="pot-de-miel" aria-hidden="true"><label>Site web <input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+
+        <div class="grille">
+          <div class="champ"><label for="c-prenom">Prénom</label><input id="c-prenom" name="prenom" maxlength="40" autocomplete="given-name"><small class="erreur"></small></div>
+          <div class="champ"><label for="c-age">Âge</label><input id="c-age" name="age" type="number" inputmode="numeric" min="18" max="99"><small class="erreur"></small></div>
+          <div class="champ"><label for="c-ville">Ville</label><input id="c-ville" name="ville" maxlength="60" autocomplete="address-level2"><small class="erreur"></small></div>
+          <div class="champ"><label for="c-taille">Taille (cm)</label><input id="c-taille" name="taille" type="number" inputmode="numeric" min="120" max="230" placeholder="180 minimum, on a dit"><small class="erreur"></small></div>
+        </div>
+        <div class="champ"><label for="c-reseau">Instagram ou Snap</label><input id="c-reseau" name="reseau" maxlength="60" placeholder="@ton.pseudo" autocapitalize="none"><small class="erreur"></small></div>
+        <div class="champ"><label for="c-qualites">Tes 3 qualités</label><textarea id="c-qualites" name="qualites" rows="3" maxlength="500"></textarea><small class="erreur"></small></div>
+        <div class="champ"><label for="c-red_flags">Tes red flags (sois honnête) 🚩</label><textarea id="c-red_flags" name="red_flags" rows="3" maxlength="500"></textarea><small class="erreur"></small></div>
+        <div class="champ"><label for="c-pourquoi">Pourquoi toi ?</label><textarea id="c-pourquoi" name="pourquoi" rows="3" maxlength="1500"></textarea><small class="erreur"></small></div>
+
+        <div class="champ">
+          <label for="c-patience">Niveau de patience : <strong id="patience-val">5/10</strong></label>
+          <input id="c-patience" name="patience" type="range" min="1" max="10" value="5">
+        </div>
+
+        <fieldset class="champ" id="champ-delai">
+          <legend id="c-delai" tabindex="-1">Combien de temps pour répondre à un message ?</legend>
+          <div class="choix">
+            <label><input type="radio" name="delai" value="Instantané"> Instantané</label>
+            <label><input type="radio" name="delai" value="1 h"> 1 h</label>
+            <label><input type="radio" name="delai" value="1 jour"> 1 jour</label>
+            <label><input type="radio" name="delai" value="Je réponds pas"> Je réponds pas</label>
+          </div>
+          <small class="erreur"></small>
+        </fieldset>
+
+        <label class="case"><input type="checkbox" name="ex_ok"> Je certifie ne pas avoir d'ex « folle »</label>
+
+        <p class="alerte" id="alerte" role="alert" hidden></p>
+        <button class="btn" id="envoyer">Envoyer ma candidature 💌</button>
+      </form>
+      <div class="merci" id="merci" hidden>
+        <div class="merci-icone">💌</div>
+        <h3>Candidature reçue.</h3>
+        <p>Délai de réponse estimé : entre 3 jours et jamais.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">Plateforme officielle et pas du tout sérieuse · Aucune donnée n'est revendue, même à sa mère 💌</footer>
+
+<script src="aya/donnees.js"></script><!-- images d'Aya embarquées : marche aussi en double-cliquant sur index.html -->
+<script type="module">
+import * as THREE from 'three'
+
+// ==== À REMPLIR : identifiants EmailJS (voir README). L'adresse d'Aya n'est PAS ici, elle est dans le modèle EmailJS. ====
+const EMAILJS = { service: '', modele: '', cle: '' }
+
+const $ = s => document.querySelector(s)
+const mobile = innerWidth < 768 || matchMedia('(pointer: coarse)').matches
+const { damp, clamp, lerp } = THREE.MathUtils
+const auHasard = liste => liste[Math.floor(Math.random() * liste.length)]
+
+function confettisSur(el) {
+  if (!window.confetti || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  const r = el.getBoundingClientRect()
+  const base = { colors: ['#ff5fa2', '#c86dd7', '#ffd166', '#ffffff', '#ff3b3b'], zIndex: 9999,
+    origin: { x: (r.left + r.width / 2) / innerWidth, y: (r.top + r.height / 2) / innerHeight } }
+  confetti({ ...base, particleCount: 90, spread: 80, startVelocity: 45 })
+  setTimeout(() => confetti({ ...base, particleCount: 60, spread: 120, startVelocity: 30, scalar: 0.8 }), 180)
+}
+
+// ---------- Écran de chargement ----------
+const PHRASES_CHARGEMENT = ['Chargement de ses standards…', 'Calibrage des red flags… 🚩', 'Écoute de ses vocaux de 6 minutes…',
+  'Vérification : il a liké la story de son ex ?', 'Mise à jour de la liste des « non »…']
+const pCharg = $('#chargement p')
+let iCharg = 0
+const tCharg = setInterval(() => {
+  pCharg.textContent = PHRASES_CHARGEMENT[iCharg = (iCharg + 1) % PHRASES_CHARGEMENT.length]
+  pCharg.classList.remove('entre'); void pCharg.offsetWidth; pCharg.classList.add('entre')
+}, 1100)
+const minimum = new Promise(r => setTimeout(r, 1800)) // le temps de lire au moins une blague
+let chargementFini = false
+function finChargement() {
+  if (chargementFini) return
+  chargementFini = true
+  minimum.then(() => {
+    clearInterval(tCharg)
+    $('#chargement').classList.add('fini')
+    document.body.classList.remove('bloque')
+    setTimeout(() => $('#chargement').remove(), 700)
+  })
+}
+setTimeout(finChargement, 15000) // filet de sécurité si une image ne vient jamais
+
+// ---------- Hero 3D ----------
+// Même principe que la tête du portfolio : des images 3D stylisées qu'on échange selon la souris.
+// Le corps, la tête (une image par expression) et le haut du crâne sont trois plans superposés.
+const FOV = 32
+// Phrases de mecs (bulles blanches) et pensées d'Aya (bulle rose, 0,8 s après l'éclatement).
+// Règle : rien qui révèle une réponse de « L'Épreuve » (taille, métier, nourriture, séries, ex, copines, délai de réponse…,
+// ses 3 mots drôle/sincère/indécise, mettre du temps à être affectueuse, « décharger de ses problèmes », l'argent, Picsou, les canards).
+const PHRASES = ["T'es pas comme les autres", "Je suis pas prêt pour du sérieux mais…", "On se capte un de ces quatre",
+  "Je suis un mec simple", "Tu me fais confiance ?", "Je suis pas jaloux, juste protecteur", "Je kiffe ta vibe",
+  "On verra où ça nous mène", "T'es trop compliquée", "Wesh bien ou quoi", "Je suis en mode chill là"]
+const PENSEES = ["Wow. Juste wow.", "Il croit qu'il est le premier à me sortir ça xD", "Maman c'est dur…", "Force à lui, sincèrement",
+  "Euh… on va dire que j'ai rien lu", "Il est sérieux là ?", "Je respire, je souris, je réponds pas", "Même pas la peine de répondre, ciao",
+  "J'ai vu mieux dans mes rêves, et pourtant je dors mal", "Il a cru qu'il allait me dribbler ou quoi",
+  "Je suis compliquée ? Non, c'est vous qui êtes trop simples", "Pour qui il se prend… bon, pour qui je me prends aussi xD",
+  "Encore un qui a lu un tuto \"comment séduire une fille\"", "Il a copié-collé ce message à combien de filles ?", "Ça sent le red flag à 3 km",
+  "Il a mis \"mdr\" sans rire, je le sens", "On dirait un message de Pôle emploi", "Je vais faire semblant d'avoir pas vu",
+  "Il mérite un oscar pour ce scénario", "La barre est au sol et il creuse encore",
+  "J'avais dit au chevalier de se dépêcher, pas d'envoyer son cheval tout seul", "Il va me fatiguer avant même de commencer",
+  "C'est pas moi qui suis exigeante, c'est lui qui est en promo", "Le prochain je le prends sur dossier, avec lettre de motivation",
+  "Je suis trop jeune pour gérer un projet en rénovation", "Il a l'énergie d'une mise à jour Windows", "Pardon ? Recommence, mais en mieux",
+  "Prochaine mise en situation.", "Je suis gênée pour lui en vrai", "Et après ils disent que c'est moi le problème xD"]
+const DUOS = {
+  "T'es pas comme les autres": "Il croit qu'il est le premier à me sortir ça xD",
+  "Je suis pas prêt pour du sérieux mais…": "Je suis trop jeune pour gérer un projet en rénovation",
+  "On se capte un de ces quatre": "Même pas la peine de répondre, ciao",
+  "Je suis un mec simple": "C'est pas moi qui suis exigeante, c'est lui qui est en promo",
+  "Tu me fais confiance ?": "Ça sent le red flag à 3 km",
+  "Je suis pas jaloux, juste protecteur": "Il mérite un oscar pour ce scénario",
+  "Je kiffe ta vibe": "Encore un qui a lu un tuto \"comment séduire une fille\"",
+  "On verra où ça nous mène": "Il va me fatiguer avant même de commencer",
+  "T'es trop compliquée": "Je suis compliquée ? Non, c'est vous qui êtes trop simples",
+  "Wesh bien ou quoi": "On dirait un message de Pôle emploi",
+}
+const EXPRESSIONS = ['yeux_ciel', 'blasee', 'fachee']
+
+function cerveauGeo() { // une sphère déformée, circonvolutions faites de sinus croisés
+  const g = new THREE.SphereGeometry(1, 72, 56), p = g.attributes.position, n = new THREE.Vector3()
+  for (let i = 0; i < p.count; i++) {
+    n.fromBufferAttribute(p, i)
+    const { x, y, z } = n
+    const plis = Math.abs(Math.sin(x * 9 + Math.sin(y * 7)) * Math.sin(y * 8 + z * 5)) * 0.07 +
+                 Math.abs(Math.sin(z * 11 + x * 4) * Math.cos(y * 10 - x * 3)) * 0.05
+    n.multiplyScalar(1 + plis).multiply(new THREE.Vector3(0.5, 0.62 * (y < -0.2 ? 1 + y * 0.25 : 1), 0.9))
+    p.setXYZ(i, n.x, n.y, n.z)
+  }
+  g.computeVertexNormals()
+  return g
+}
+
+function textureEmoji(emoji) {
+  const c = document.createElement('canvas'); c.width = c.height = 64
+  const ctx = c.getContext('2d')
+  ctx.font = '52px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(emoji, 32, 36)
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+// Si la 3D ne peut pas tourner (pas de WebGL) : Aya en image fixe à la place
+function secours3D() {
+  const hero = $('#hero')
+  hero.querySelector('.hero-canvas')?.remove()
+  $('#ancre-indice')?.remove()
+  if (!hero.querySelector('.hero-secours')) hero.insertAdjacentHTML('afterbegin', '<img class="hero-secours" src="aya/apercu.png" alt="Aya">')
+  finChargement()
+}
+
+async function demarrer3D() {
+  const hero = $('#hero'), calque = $('#calque3d')
+  let renderer
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: !mobile, alpha: true, powerPreference: 'high-performance' })
+  } catch {
+    return secours3D() // pas de WebGL (vieux téléphone)
+  }
+  renderer.setPixelRatio(Math.min(devicePixelRatio, mobile ? 1.5 : 2))
+  renderer.domElement.className = 'hero-canvas'
+  hero.prepend(renderer.domElement)
+
+  const scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 50)
+  camera.position.set(0, 0.4, 9)
+  scene.add(new THREE.AmbientLight('#ffe6f2', 0.7))
+  const l1 = new THREE.DirectionalLight('#fff4f8', 1.6); l1.position.set(2, 4, 5); scene.add(l1)
+  const l2 = new THREE.DirectionalLight('#c86dd7', 0.8); l2.position.set(-3, 2, -2); scene.add(l2)
+
+  // --- images d'Aya (aya/donnees.js, écrit par aya/preparer.py) ---
+  const L = window.AYA.layout
+  const manager = new THREE.LoadingManager(finChargement)
+  const loader = new THREE.TextureLoader(manager)
+  const charge = url => { const t = loader.load(url); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t }
+  const tex = { corps: charge(AYA.images.corps), crane: charge(AYA.images.crane) }
+  for (const e of L.expressions) tex[e] = charge(AYA.images[`tete_${e}`])
+
+  const HAUTEUR = 3.6, PIEDS = -1.8, k = HAUTEUR / L.corps.h
+  const mx = px => (px - L.corps.w / 2) * k, my = py => PIEDS + (L.corps.h - py) * k
+  const TETE = { x: mx(L.tete.x + L.tete.w / 2), y: my(L.tete.y + L.tete.h / 2), w: L.tete.w * k, h: L.tete.h * k }
+  const COUPE_Y = my(L.crane.coupe), SOMMET_Y = my(L.crane.y) // charnière du crâne / haut de la tête
+  const CRANE = { x: mx(L.crane.x + L.crane.w / 2), w: L.crane.w * k, h: L.crane.h * k, dy: my(L.crane.y + L.crane.h / 2) - COUPE_Y }
+  const CERVEAU = new THREE.Vector3(TETE.x, SOMMET_Y + 0.62, 0.3)
+
+  const matPlan = map => new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, toneMapped: false })
+  const plan = (w, h, mat, ordre) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.renderOrder = ordre; return m }
+
+  const aya = new THREE.Group(); scene.add(aya)
+  const corps = plan(L.corps.w * k, HAUTEUR, matPlan(tex.corps), 0)
+  corps.position.y = PIEDS + HAUTEUR / 2; aya.add(corps)
+  const tete = new THREE.Group(); tete.position.set(TETE.x, TETE.y, 0.02); aya.add(tete)
+  // fond du crâne ouvert, visible seulement quand le couvercle est levé
+  const cavite = new THREE.Mesh(new THREE.CircleGeometry(CRANE.w * 0.4, 40), new THREE.MeshBasicMaterial({ color: '#5a1f3c', transparent: true, depthWrite: false, toneMapped: false }))
+  cavite.position.set(CRANE.x - TETE.x, COUPE_Y - TETE.y, -0.01); cavite.scale.y = 0.28; cavite.renderOrder = 1; tete.add(cavite)
+  const matTete = matPlan(tex.repos); tete.add(plan(TETE.w, TETE.h, matTete, 2))
+  const charniere = new THREE.Group(); charniere.position.set(CRANE.x - TETE.x, COUPE_Y - TETE.y, 0.01); tete.add(charniere)
+  const matCrane = matPlan(tex.crane); matCrane.side = THREE.DoubleSide
+  const crane = plan(CRANE.w, CRANE.h, matCrane, 3); crane.position.y = CRANE.dy; charniere.add(crane)
+  const zoneTete = new THREE.Mesh(new THREE.PlaneGeometry(TETE.w * 0.8, TETE.h * 0.9), new THREE.MeshBasicMaterial({ visible: false }))
+  zoneTete.position.z = 0.05; tete.add(zoneTete) // zone cliquable invisible
+  // son cœur (côté gauche de sa poitrine, donc à droite pour nous) : la souris dessus le fait gonfler puis exploser
+  const COEUR = new THREE.Vector3(TETE.x + TETE.w * 0.14, TETE.y - TETE.h * 1.05, 0.06)
+  const zoneCoeur = new THREE.Mesh(new THREE.PlaneGeometry(TETE.w * 0.62, TETE.h * 0.5), new THREE.MeshBasicMaterial({ visible: false }))
+  zoneCoeur.position.copy(COEUR); aya.add(zoneCoeur)
+
+  // --- cerveau (modélisé en code) ---
+  const cerveau = new THREE.Group(), pulse = new THREE.Group(); cerveau.add(pulse); cerveau.visible = false; scene.add(cerveau)
+  const TAILLE_CERVEAU = 0.4
+  const rose = c => new THREE.MeshPhysicalMaterial({ color: c, roughness: 0.45, clearcoat: 0.6, clearcoatRoughness: 0.3, sheen: 0.5, sheenColor: '#ffd1e4' })
+  const geo = cerveauGeo()
+  for (const x of [-0.27, 0.27]) { const m = new THREE.Mesh(geo, rose('#ff8fb8')); m.position.x = x; pulse.add(m) }
+  const cervelet = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 24), rose('#f07aa6'))
+  cervelet.position.set(0, -0.42, -0.55); cervelet.scale.set(0.55, 0.3, 0.35); pulse.add(cervelet)
+  const tronc = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 0.45, 16), rose('#e86e9a'))
+  tronc.position.set(0, -0.7, -0.3); tronc.rotation.x = 0.3; pulse.add(tronc)
+
+  // --- particules : cœurs et petits drapeaux rouges ---
+  const nuages = [['💗', mobile ? 30 : 90, 0.75, 0.35], ['🚩', mobile ? 10 : 30, 0.7, 0.25]].map(([emoji, nombre, taille, vitesse]) => {
+    const pos = new Float32Array(nombre * 3)
+    for (let i = 0; i < nombre; i++) pos.set([(Math.random() - 0.5) * 14, (Math.random() - 0.5) * 12, -1.5 - Math.random() * 5], i * 3)
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3))
+    const pts = new THREE.Points(g, new THREE.PointsMaterial({ map: textureEmoji(emoji), size: taille, transparent: true, depthWrite: false, opacity: 0.85 }))
+    pts.renderOrder = -1; scene.add(pts)
+    return { g, nombre, vitesse }
+  })
+
+  // --- éléments HTML posés sur des points 3D ---
+  let W = 1, H = 1
+  const v = new THREE.Vector3()
+  const poser = (el, p) => { v.copy(p).project(camera); el.style.transform = `translate(${(v.x + 1) / 2 * W}px, ${(1 - v.y) / 2 * H}px)` }
+  const ancre = html => { const d = document.createElement('div'); d.className = 'ancre'; d.innerHTML = html; calque.append(d); return d }
+  const ancreIndice = $('#ancre-indice')
+  let ancreReaction = null, ancreVide = null
+
+  // --- cadrage : tout tient à l'écran, quelle que soit sa forme ---
+  function cadrage(ouvert, aspect) {
+    let bas, haut
+    if (ouvert) { bas = TETE.y - TETE.h * 1.3; haut = CERVEAU.y + (aspect < 0.8 ? 1.9 : 1.5) }
+    else { bas = PIEDS - 0.15; haut = SOMMET_Y + 0.15 }
+    let h = (haut - bas) / (ouvert ? 1 : 0.7) // 30 % du haut de l'écran pour le titre
+    h = Math.max(h, (ouvert ? 2.6 : 1.9) / aspect) // jamais coupée sur les côtés
+    return { y: bas + h / 2, z: h / 2 / Math.tan(THREE.MathUtils.degToRad(FOV / 2)), h }
+  }
+
+  // --- bulles ---
+  let places = []
+  function calculerPlaces() {
+    const aspect = W / H, c = cadrage(true, aspect), demiL = c.h * aspect / 2
+    const cols = mobile ? [-0.5, 0.5] : [-0.74, -0.34, 0.34, 0.74]
+    const y0 = mobile ? SOMMET_Y + 0.1 : TETE.y + 0.1, y1 = c.y + c.h / 2 - c.h * (mobile ? 0.12 : 0.17)
+    places = []
+    for (let r = 0; r < 3; r++) for (const f of cols) places.push(new THREE.Vector3(f * demiL * 0.9, y1 - (r / 2) * (y1 - y0) + (f > 0 ? -0.08 : 0), 0.5))
+  }
+  let bulles = [], suivante = 0, restantes = 0, t = 0
+  function ajouterBulle(place, delai) {
+    const d = ancre('<button class="bulle"></button>'), btn = d.firstChild
+    btn.textContent = PHRASES[suivante++]
+    d.style.visibility = 'hidden'
+    const b = { d, place, t0: t + delai, graine: Math.random() * 10, pos: new THREE.Vector3() }
+    btn.addEventListener('click', () => eclater(b, btn))
+    bulles.push(b)
+  }
+  function eclater(b, btn) {
+    if (btn.disabled) return
+    btn.disabled = true; btn.classList.add('eclate')
+    reagir(btn.textContent)
+    if (--restantes === 0) ancreVide = ancre('<div class="cerveau-vide">Mémoire vidée ✨ Plus aucune excuse en stock.</div>')
+    setTimeout(() => {
+      b.d.remove(); bulles = bulles.filter(x => x !== b)
+      if (ouvert && suivante < PHRASES.length) ajouterBulle(b.place, 0.2) // une nouvelle phrase remplace celle éclatée
+    }, 380)
+  }
+
+  // --- réactions d'Aya : une expression tout de suite, puis sa pensée 0,8 s après ---
+  let reaction = null, finReaction = 0, minuteurPensee
+  const dejaPensees = new Set()
+  function reagir(phrase) {
+    reaction = { expression: auHasard(EXPRESSIONS) }; finReaction = t + 3.4
+    let pensee = DUOS[phrase]
+    if (!pensee) { // pas de duo : une pensée au hasard, sans répéter tant qu'il en reste
+      const libres = PENSEES.filter(p => !dejaPensees.has(p))
+      pensee = auHasard(libres.length ? libres : PENSEES)
+    }
+    dejaPensees.add(pensee)
+    clearTimeout(minuteurPensee)
+    ancreReaction?.remove(); ancreReaction = null
+    minuteurPensee = setTimeout(() => {
+      ancreReaction = ancre('<div class="reaction pensee"></div>')
+      ancreReaction.firstChild.textContent = pensee
+    }, 800)
+  }
+
+  // --- ouvrir / refermer ---
+  let ouvert = false
+  function basculer() {
+    ouvert = !ouvert
+    hero.classList.toggle('ouvert', ouvert)
+    bulles.forEach(b => b.d.remove()); bulles = []
+    ancreVide?.remove(); ancreVide = null
+    if (ouvert) {
+      calculerPlaces(); suivante = 0; restantes = PHRASES.length
+      places.slice(0, PHRASES.length).forEach((_, i) => ajouterBulle(i, i * 0.12))
+    }
+  }
+  $('#indice').addEventListener('click', basculer)
+  $('#refermer').addEventListener('click', () => ouvert && basculer())
+
+  // --- souris / doigt ---
+  const pointeur = new THREE.Vector2(), ray = new THREE.Raycaster()
+  const touche = (x, y, zone) => {
+    const r = renderer.domElement.getBoundingClientRect()
+    ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, -((y - r.top) / r.height) * 2 + 1), camera)
+    return ray.intersectObject(zone).length > 0
+  }
+  const surTete = (x, y) => touche(x, y, zoneTete)
+  let surCoeur = false, gonfle = 0, attenteCoeur = 0, auDoigt = false // gonfle : 0 → 1 = explosion
+  addEventListener('pointermove', e => {
+    const r = renderer.domElement.getBoundingClientRect()
+    pointeur.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1)
+    if (e.pointerType !== 'mouse') return
+    surCoeur = !ouvert && touche(e.clientX, e.clientY, zoneCoeur)
+    renderer.domElement.style.cursor = surTete(e.clientX, e.clientY) || surCoeur ? 'pointer' : ''
+  })
+  renderer.domElement.addEventListener('pointerdown', e => { // au doigt : un appui sur son cœur le fait gonfler jusqu'au bout
+    if (e.pointerType !== 'mouse' && !ouvert && touche(e.clientX, e.clientY, zoneCoeur)) auDoigt = true
+  })
+  const ancreCoeur = ancre('<div class="gros-coeur">❤️</div>')
+  function exploserCoeur() {
+    const p = vt.copy(COEUR); aya.localToWorld(p).project(camera)
+    const etroit = W < 640 // sur téléphone : centrée et sur 2 lignes pour tenir dans l'écran
+    const x = etroit ? W / 2 : (p.x + 1) / 2 * W, y = (1 - p.y) / 2 * H
+    const phrase = ancre(etroit ? '<div class="boum">na3albo<br>les hommes !</div>' : '<div class="boum">na3albo les hommes !</div>')
+    phrase.style.transform = `translate(${x}px, ${y}px)`
+    setTimeout(() => phrase.remove(), 2900)
+    reaction = { expression: 'fachee' }; finReaction = t + 2.6
+    navigator.vibrate?.(120)
+    if (window.confetti && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const r = renderer.domElement.getBoundingClientRect(), origin = { x: (r.left + x) / innerWidth, y: (r.top + y) / innerHeight }
+      const formes = ['❤️', '💗', '💔'].map(text => confetti.shapeFromText({ text, scalar: 2.4 }))
+      confetti({ shapes: formes, scalar: 2.4, particleCount: 45, spread: 360, startVelocity: 32, gravity: 0.7, ticks: 140, origin, zIndex: 50 })
+      confetti({ colors: ['#ff5fa2', '#ff2e4d', '#ffd1e4', '#fff'], particleCount: 70, spread: 360, startVelocity: 45, origin, zIndex: 50 })
+    }
+  }
+  renderer.domElement.addEventListener('click', e => { if (surTete(e.clientX, e.clientY)) basculer() })
+
+  function redimensionner() {
+    W = hero.clientWidth; H = hero.clientHeight
+    renderer.setSize(W, H, false)
+    camera.aspect = W / H; camera.updateProjectionMatrix()
+    if (ouvert) calculerPlaces()
+  }
+  addEventListener('resize', redimensionner)
+  redimensionner()
+
+  // on ne calcule rien quand le hero n'est pas à l'écran (batterie du téléphone)
+  let heroVisible = true
+  new IntersectionObserver(([e]) => (heroVisible = e.isIntersecting)).observe(hero)
+
+  let actuelle = 'repos', cligneFin = 0, cligneProchain = 2.5, sCerveau = 0, dernier = performance.now()
+  const vt = new THREE.Vector3()
+  function boucle(now) {
+    requestAnimationFrame(boucle)
+    const dt = Math.min((now - dernier) / 1000, 0.1); dernier = now
+    if (!heroVisible) return
+    t += dt
+
+    // caméra
+    const c = cadrage(ouvert, W / H)
+    camera.position.y = damp(camera.position.y, c.y, 3, dt)
+    camera.position.z = damp(camera.position.z, c.z, 3, dt)
+    camera.updateMatrixWorld()
+
+    // idle : respiration + léger balancement
+    aya.rotation.z = Math.sin(t * 0.7) * 0.012
+    corps.scale.y = 1 + Math.sin(t * 1.7) * 0.004
+    tete.position.y = TETE.y + Math.sin(t * 1.7) * 0.006
+    aya.updateMatrixWorld()
+
+    // où est la souris par rapport à sa tête
+    vt.set(TETE.x, TETE.y, 0); aya.localToWorld(vt).project(camera)
+    const dx = pointeur.x - vt.x, dy = pointeur.y - vt.y
+    tete.rotation.y = damp(tete.rotation.y, clamp(dx * 0.3, -0.16, 0.16), 6, dt)
+    tete.rotation.x = damp(tete.rotation.x, clamp(-dy * 0.15, -0.08, 0.08), 6, dt)
+
+    if (t > cligneProchain) { cligneFin = t + 0.13; cligneProchain = t + 2 + Math.random() * 3 }
+    if (reaction && t > finReaction) { reaction = null; clearTimeout(minuteurPensee); ancreReaction?.remove(); ancreReaction = null }
+    let e
+    if (reaction) e = reaction.expression
+    else if (t < cligneFin) e = 'cligne'
+    else if (ouvert) e = 'haut' // elle regarde son cerveau
+    else {
+      const cote = dx < -0.2 ? 'gauche' : dx > 0.2 ? 'droite' : ''
+      const vert = dy > 0.25 ? 'haut' : dy < -0.3 ? 'bas' : ''
+      e = vert === 'haut' && cote ? `haut_${cote}` : vert || cote || 'repos' // pas de diagonales basses
+    }
+    if (!tex[e]) e = 'repos'
+    if (e !== actuelle) { actuelle = e; matTete.map = tex[e] }
+
+    // le crâne se soulève et bascule
+    charniere.rotation.x = damp(charniere.rotation.x, ouvert ? -0.55 : 0, 5, dt)
+    charniere.rotation.z = damp(charniere.rotation.z, ouvert ? -0.5 : 0, 5, dt)
+    charniere.position.y = damp(charniere.position.y, COUPE_Y - TETE.y + (ouvert ? 0.12 : 0), 5, dt)
+    charniere.position.x = damp(charniere.position.x, CRANE.x - TETE.x + (ouvert ? 0.3 : 0), 5, dt)
+
+    // cerveau : sort, flotte, palpite (double battement de cœur)
+    sCerveau = damp(sCerveau, ouvert ? 1 : 0, 4, dt)
+    cerveau.visible = sCerveau > 0.01
+    cerveau.scale.setScalar(sCerveau)
+    cerveau.position.set(CERVEAU.x, lerp(CERVEAU.y - 0.9, CERVEAU.y, sCerveau) + Math.sin(t * 1.3) * 0.06, CERVEAU.z)
+    cerveau.rotation.y = Math.sin(t * 0.5) * 0.5 - 0.5
+    const b = (t * 1.2) % 1
+    pulse.scale.setScalar(TAILLE_CERVEAU * (1 + 0.07 * (Math.exp(-((b - 0.1) ** 2) / 0.002) + 0.6 * Math.exp(-((b - 0.28) ** 2) / 0.002))))
+
+    // particules qui montent en boucle
+    for (const n of nuages) {
+      const p = n.g.attributes.position
+      for (let i = 0; i < n.nombre; i++) {
+        let y = p.getY(i) + dt * n.vitesse * (0.6 + (i % 5) * 0.15)
+        if (y > 7) y = -6
+        p.setY(i, y); p.setX(i, p.getX(i) + Math.sin(t + i) * dt * 0.08)
+      }
+      p.needsUpdate = true
+    }
+
+    // bulles : jaillissent du cerveau puis flottent
+    for (const bu of bulles) {
+      const cible = places[bu.place], q = clamp((t - bu.t0) / 0.9, 0, 1), ez = 1 - (1 - q) ** 3
+      bu.d.style.visibility = t >= bu.t0 ? 'visible' : 'hidden'
+      bu.pos.set(lerp(CERVEAU.x, cible.x, ez) + Math.sin(t * 0.9 + bu.graine) * 0.05,
+                 lerp(CERVEAU.y, cible.y, ez) + Math.sin(t * 1.3 + bu.graine) * 0.07, lerp(0.3, cible.z, ez))
+      poser(bu.d, bu.pos)
+    }
+
+    // son cœur qui gonfle (souris dessus, ou un appui au doigt), puis explose
+    if (ouvert) { surCoeur = false; auDoigt = false }
+    if (t < attenteCoeur) gonfle = 0
+    else if (surCoeur || auDoigt) {
+      gonfle += dt / 1.4
+      if (gonfle >= 1) { gonfle = 0; auDoigt = false; attenteCoeur = t + 3; exploserCoeur() }
+    } else gonfle = Math.max(0, gonfle - dt * 1.5)
+    poser(ancreCoeur, aya.localToWorld(vt.copy(COEUR)))
+    const battement = 1 + Math.sin(t * (8 + gonfle * 14)) * 0.06 * (0.5 + gonfle)
+    ancreCoeur.firstChild.style.transform = `translate(-50%, -50%) scale(${(0.25 + gonfle * 3.2) * battement})`
+    ancreCoeur.firstChild.style.opacity = gonfle > 0 ? 1 : 0
+
+    // éléments HTML accrochés à la tête et au cerveau
+    const large = W > H
+    if (!ouvert) poser(ancreIndice, tete.localToWorld(vt.set(large ? TETE.w * 0.95 : 0, large ? TETE.h * 0.1 : TETE.h * 0.62, 0)))
+    if (ancreReaction) { // sur ordinateur à gauche de sa tête, sur téléphone juste au-dessus du bouton « Refermer »
+      if (large) poser(ancreReaction, tete.localToWorld(vt.set(-TETE.w * 0.5, TETE.h * 0.05, 0)))
+      else ancreReaction.style.transform = `translate(${W / 2}px, ${H - 130}px)`
+      ancreReaction.classList.toggle('a-gauche', large)
+    }
+    if (ancreVide) poser(ancreVide, vt.copy(cerveau.position).add(new THREE.Vector3(0, 0.55, 0)))
+
+    renderer.render(scene, camera)
+  }
+  requestAnimationFrame(boucle)
+}
+demarrer3D().catch(err => { console.error(err); secours3D() })
+
+// ---------- Apparition des sections au défilement ----------
+const obs = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add('visible'), obs.unobserve(e.target))), { rootMargin: '-60px' })
+document.querySelectorAll('.apparait').forEach(el => obs.observe(el))
+
+// ---------- Jauge de complexité ----------
+{
+  const carte = $('#jauge'), btn = $('#jauge-btn'), barre = carte.querySelector('.jauge-remplissage')
+  const chiffre = carte.querySelector('.jauge-chiffre'), legende = carte.querySelector('.jauge-legende'), piste = carte.querySelector('.jauge-piste')
+  btn.addEventListener('click', () => {
+    btn.disabled = true
+    legende.classList.remove('erreur-jauge')
+    const t0 = performance.now(), duree = 3200
+    const etape = now => {
+      const q = Math.min((now - t0) / duree, 1)
+      const val = 163 * (q < 0.5 ? 2 * q * q : 1 - (-2 * q + 2) ** 2 / 2) * (0.6 + 0.4 * q) / 1 // démarre doucement puis s'emballe
+      barre.style.width = Math.min(val, 100) + '%'
+      chiffre.textContent = Math.round(val) + ' %'
+      piste.setAttribute('aria-valuenow', Math.min(Math.round(val), 100))
+      carte.classList.toggle('tremble', val > 100)
+      legende.textContent = val > 100 ? 'Ça dépasse… ça dépasse !!' : val > 60 ? 'Hmm, on monte…' : ' '
+      if (q < 1) return requestAnimationFrame(etape)
+      carte.classList.remove('tremble')
+      chiffre.textContent = '∞'
+      legende.textContent = '⚠️ Erreur : niveau de complexité incalculable'
+      legende.classList.add('erreur-jauge')
+      btn.textContent = 'Re-mesurer (pour la science)'
+      btn.disabled = false
+      confettisSur(carte)
+    }
+    requestAnimationFrame(etape)
+  })
+}
+
+// ---------- Test de compatibilité ----------
+{
+  const ETAPES = ['Analyse des red flags… 🚩', 'Avis de sa mère en cours… 👩‍👧', 'Consultation de ses copines… 📱', 'Délibération du groupe WhatsApp… 💬']
+  const RESULTATS = [ // {p} = prénom du visiteur
+    '3 % : elle a déjà vu ta story, c\'est non.',
+    '12 % : {p}, ton prénom a été prononcé dans le groupe. Pas en bien.',
+    '47 % : prometteur, mais tu mets des « mdr » sans rire.',
+    '0 % : ses copines ont voté contre à l\'unanimité. Même celle qui dit oui à tout.',
+    "68 % : pas mal ! Mais tu dis « wesh » à sa mère, c'est disqualifiant.",
+    '99 % : parfait sur le papier. Elle a donc trouvé ça louche.',
+    '25 % : {p}… c\'est le prénom de l\'ex d\'une copine. Dossier classé.',
+    '51 % : statistiquement, c\'est une pièce de monnaie. Elle a dit pile, c\'est face.',
+    '84 % : impressionnant. Elle va quand même attendre 3 jours pour répondre.',
+  ]
+  const input = $('#compat-prenom'), btn = $('#compat-btn'), zone = $('#compat-zone')
+  let minuteurs = [], enCours = false
+  input.addEventListener('input', () => (btn.disabled = enCours || !input.value.trim()))
+  $('#compat-form').addEventListener('submit', e => {
+    e.preventDefault()
+    const p = input.value.trim()
+    if (!p || enCours) return
+    enCours = true; btn.disabled = true
+    minuteurs.forEach(clearTimeout)
+    const montrer = i => {
+      zone.innerHTML = '<div class="entre"><p></p><div class="mini-barre"><span></span></div></div>'
+      zone.querySelector('p').textContent = ETAPES[i]
+      requestAnimationFrame(() => (zone.querySelector('.mini-barre span').style.width = ((i + 1) / ETAPES.length) * 100 + '%'))
+    }
+    montrer(0)
+    minuteurs = ETAPES.slice(1).map((_, i) => setTimeout(() => montrer(i + 1), (i + 1) * 1100))
+    minuteurs.push(setTimeout(() => {
+      zone.innerHTML = '<p class="compat-resultat"></p>'
+      zone.firstChild.textContent = auHasard(RESULTATS).replaceAll('{p}', p)
+      enCours = false; btn.disabled = !input.value.trim()
+    }, ETAPES.length * 1100))
+  })
+}
+
+// ---------- Bouton « Postuler » qui s'enfuit (3 fois à la souris, 1 fois au doigt) ----------
+{
+  const zone = $('#zone-fuite'), btn = $('#postuler'), texte = $('#fuite-texte')
+  let fuites = 0, attrape = false, typeAppui = 'mouse', finFuite = 0, forcages = 0
+  const fuir = (px, py) => {
+    finFuite = performance.now() + 450 // pendant qu'il bouge, on ne compte pas d'autre fuite
+    const z = zone.getBoundingClientRect()
+    let x, y, essais = 0
+    do { x = 12 + Math.random() * 76; y = 18 + Math.random() * 64 } // une place loin de la souris
+    while (essais++ < 20 && Math.hypot((x / 100) * z.width + z.left - px, (y / 100) * z.height + z.top - py) < 160)
+    btn.style.left = x + '%'; btn.style.top = y + '%'
+    texte.textContent = ['', 'Raté 😌', 'Presque…', ''][Math.min(fuites, 3)]
+  }
+  zone.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || fuites >= 3 || attrape || performance.now() < finFuite) return
+    const b = btn.getBoundingClientRect()
+    if (Math.hypot(e.clientX - (b.left + b.width / 2), e.clientY - (b.top + b.height / 2)) < 100) { fuites++; fuir(e.clientX, e.clientY) }
+  })
+  btn.addEventListener('pointerdown', e => (typeAppui = e.pointerType))
+  btn.addEventListener('click', e => {
+    if (attrape) return
+    const auClavier = e.detail === 0
+    if (!auClavier && typeAppui !== 'mouse' && fuites === 0) { fuites = 3; return fuir(e.clientX, e.clientY) } // au doigt : une seule fois
+    if (!auClavier && fuites < 3) { fuites++; return fuir(e.clientX, e.clientY) }
+    if (!resultatEpreuve) { // sans l'épreuve : 2 avertissements, red flag au 3e clic
+      forcages++
+      if (forcages < 3) { texte.textContent = forcages === 1 ? 'Passe d\'abord L\'Épreuve 👀' : 'Dernier avertissement ⚠️ L\'Épreuve d\'abord.'; return }
+      forcages = 0; attrape = true; texte.textContent = ''
+      return modeRedFlag(() => { attrape = false; btn.textContent = 'Postuler' })
+    }
+    attrape = true
+    texte.textContent = ''
+    btn.textContent = 'OK, t\'es persévérant, c\'est un bon point ✅'
+    setTimeout(() => $('#candidature').scrollIntoView({ behavior: 'smooth' }), 1300)
+  })
+
+  // A forcé « Postuler » sans passer L'Épreuve : toute la page clignote en rouge, c'est next.
+  function modeRedFlag(apres) {
+    btn.textContent = '🚩 Sans passer l\'épreuve ?'
+    const calme = matchMedia('(prefers-reduced-motion: reduce)').matches
+    const voile = document.createElement('div'); voile.id = 'redflag'; voile.setAttribute('role', 'alert')
+    voile.innerHTML = '<div class="rf-drapeaux">🚩🚩🚩</div><p class="rf-titre">RED FLAG</p><p class="rf-texte">Tu forces pour postuler sans passer l\'épreuve ?<br><strong>C\'est next.</strong></p>'
+    if (calme) voile.classList.add('calme')
+    document.body.append(voile)
+    navigator.vibrate?.([400, 150, 400])
+    if (window.confetti && !calme) {
+      const drapeau = confetti.shapeFromText({ text: '🚩', scalar: 3 })
+      for (const d of [0, 700, 1400]) setTimeout(() => confetti({ shapes: [drapeau], scalar: 3, particleCount: 25, spread: 160, startVelocity: 35, origin: { y: 0.35 }, zIndex: 10000 }), d)
+    }
+    setTimeout(() => {
+      voile.remove(); apres()
+      $('#epreuve').scrollIntoView({ behavior: 'smooth' })
+    }, 4300)
+  }
+}
+
+// ---------- L'Épreuve : quiz, mises en situation, boss final, score ----------
+// Formulations exactes d'Aya. Quiz : rep[0] est la bonne réponse (l'ordre affiché est mélangé).
+const QUIZ = [
+  { q: "Lequel n'est PAS dans son top 5 des red flags ?", rep: ["Fan de Prison Break", "Fainéant", "Fils à maman", "Susceptible"],
+    reac: "Ses vrais red flags : fainéant, pessimiste, chippie, fils à maman, susceptible." },
+  { q: "Ce qui la fait le plus fuir en conversation ?", rep: ["Quand t'as pas de conversation", "Quand tu parles trop", "Quand tu mets des emojis", "Quand tu parles de ta mère"],
+    reac: "Je m'ennuie, et je me dis que c'est peut-être moi le chevalier sur son destrier blanc." },
+  { q: "Combien de gel dans les cheveux ?", rep: ["Peu ou pas du tout, et surtout ne pas avoir l'air négligé", "Un pot entier", "Assez pour défoncer un mur avec la tête", "Du gel pailleté"],
+    reacFaux: "Fixation béton, comme dans la pub des gars qui cassent des murs. Non merci." },
+  { q: "Délai maximum pour répondre à un message (sans excuse) ?", rep: ["Une demi-journée", "1 heure", "3 jours", "« Vu à 14h02 » c'est une réponse"],
+    reac: "Plus d'une demi-journée sans excuse : c'est ciao." },
+  { q: "LA qualité qu'elle veut avant tout ?", rep: ["Drôle", "Mystérieux", "Bad boy", "Riche"], reac: "Drôle, s'il te plaît, je veux juste rire…" },
+  { q: "Taille minimum requise ?", rep: ["Plus grand qu'elle, et au-delà de 1m80", "1m70, c'est bien", "« La taille compte pas »", "Elle s'en fiche"] },
+  { q: "Lequel de ces métiers n'est PAS validé ?", rep: ["Influenceur crypto", "Domaine de la santé", "Pilote", "Investisseur avec une drôle de mallette"],
+    reac: "La santé, je préfère, c'est mon domaine aussi. Un pilote ? Wow, je veux." },
+  { q: "Le date parfait ?", rep: ["Pique-nique ou balade en bord de mer, simple mais sincère", "Patinoire", "Escape game", "Chez sa mère"],
+    reacChoix: { "Patinoire": "Pas de patinoire s'il te plaît, le traumatisme est encore là." } },
+  { q: "Le plat réconfortant après le travail ?", rep: ["Des lasagnes", "Une salade", "Un kebab", "Rien, elle est au régime"] },
+  { q: "La série qu'elle peut revoir 20 fois ?", rep: ["Prison Break", "Grey's Anatomy", "Love Island", "Les Feux de l'amour"],
+    reac: "Les seules sagas de films acceptées : Marvel et Harry Potter." },
+  { q: "Sa commande à la cafète ?", rep: ["Chocolat chaud", "Café noir", "Rien, qui commande à la cafète ?", "Matcha latte"],
+    reac: "Tu m'en demandes trop, qui commande des boissons à la cafète ?" },
+  { q: "Le geste qui la fait fondre ?", rep: ["Se souvenir d'une date importante et agir en conséquence (petite attention, cadeau, une surprise qui casse le quotidien)",
+    "Des fleurs tous les jours", "Lui écrire un rap", "Lui liker toutes ses photos"] },
+  { q: "Laquelle de ces phrases a déjà été tentée sur elle (et a échoué) ?", rep: ["« Tu m'as tapé dans les yeux… ou plutôt dans les lunettes »",
+    "« T'es tombée du ciel ? »", "« T'as un plan ? Je me suis perdu dans tes yeux »", "« Ton père est voleur ? »"], reac: "C'était un génie incompris." },
+  { q: "LE truc à retenir sur elle, au-dessus de tout ?", rep: ["Elle aime bien manger. C'est tout.", "Elle est compliquée", "Elle aime le silence", "Elle est du matin"] },
+  { q: "Elle se décrit en 3 mots. Lesquels ?", rep: ["Drôle, sincère et indécise", "Calme, patiente et organisée", "Froide, mystérieuse et distante", "Gentille, timide et discrète"],
+    reac: "Drôle, prochaine égérie du woman show." },
+  { q: "Ce que ses potes disent d'elle en amour ?", rep: ["Qu'elle met du temps à se montrer affectueuse, mais que quand ça vient, c'est sincère",
+    "Qu'elle tombe amoureuse en 2 jours", "Qu'elle a un cœur de pierre", "Qu'elle change de crush chaque semaine"],
+    reac: "Quand ça viendra, ça sera sincère. (J'ai déjà dit que j'étais sincère ?)" },
+  { q: "Le mec parfait, en une phrase ?", rep: ["Un homme qui la décharge de ses problèmes au premier bip de son appel", "Un homme qui répond « hmm » à tout",
+    "Un homme qui joue à la Play jusqu'à 4 h", "Un homme qui l'appelle « bro »"] },
+]
+// Mises en situation : une vraie conversation. Elle écrit en minuscules avec ses abréviations : NE PAS corriger.
+// ok true = bon, false = mauvais, null = ni gagné ni perdu. Un choix entre *étoiles* est une action, pas un message.
+// Messages : texte, ou { pause: ms }, { hesite: true } (écrit, s'arrête, recommence), { systeme }, { bloque }, { pave }, { canard: true }, { ecrit4: true }
+const PAVE = "wsh jsp comment te dire ça mais aujourd'hui c'était trop dur, déjà le matin mon réveil a pas sonné donc jsuis partie en courant sans manger, " +
+  "ensuite le bus est passé devant moi sans s'arrêter jte jure il m'a regardée dans les yeux, arrivée en retard on m'a fait une remarque devant tt le monde, " +
+  "à midi y'avait plus rien à part des chips au vinaigre, l'aprèm on m'a rajouté du travail alors que j'étais déjà sous l'eau, ma pote m'a ghostée tte la journée, " +
+  "en rentrant il pleuvait et j'avais pas de parapluie, mon tel était à 3 %, et là jsuis dans mon lit j'arrive pas à dormir parce que je repense à tt ça " +
+  "et en plus demain ça recommence et jsp si je vais tenir, voilà voilà dsl pour le pavé"
+const SITUATIONS = [
+  { date: 'Mardi 19:42', heure: '19:42', contexte: "Tu lui as demandé si ça allait, elle a l'air bizarre.",
+    elle: ['non c bon', "j'ai rien", 'tkt'], reac: [{ hesite: true }, 'jsuis gênée', 'prochaine mise en situation', 'yallah'],
+    choix: [{ t: "t'es sûre ? dis moi wallah", ok: null }, { t: 'ah ok cool 👍', ok: null }, { t: "j'arrive avec à manger", ok: null }, { t: '*laisse en vu*', ok: null }] },
+  { date: 'Samedi 21:13', heure: '21:13', contexte: 'Fin du resto.',
+    elle: ["c'était trop bon hamdoullah 😋", "bon… l'addition est là", '👀'],
+    reacOk: ["ça c'est un homme mashallah 😌"],
+    reacKo: ['pardon ??', "ah parce que la question se pose ?", 'monsieur sortez votre carte svp', 'c qui 50/50 même ? starfoullah'],
+    choix: [{ t: "range ton sac c'est pour moi", ok: true }, { t: 'on fait 50/50 ?', ok: false }, { t: 'attends je vais aux toilettes', ok: false }, { t: 'tu me fais un virement ?', ok: false }] },
+  { date: 'Jeudi 23:52', heure: '23:52', contexte: '23:52, elle t\'envoie ça.',
+    elle: [{ pave: PAVE }],
+    reacOk: ["déjà si j'envoie un pavé c'est que ça va pas", "j'espère t'étais branché commentaire de texte en première parce que ça va être ça hein"],
+    reacKo: ['…', "j'envoie un pavé et toi tu m'envoies ça ?", 'miskine'],
+    choix: [{ t: 'je réponds phrase par phrase, installe toi', ok: true }, { t: 'ok', ok: false }, { t: 'mdrr', ok: false }, { t: '👍', ok: false }] },
+  { date: 'Le lendemain', heure: '12:31', notif: '📲 Tu as vu la story de Aya',
+    choix: [{ t: '*rien, tu continues ta vie*', ok: true, reac: [{ systeme: 'Plus tard…' }, 'wsh ça va ?', { pause: 1400 }, "jsuis pas affolée sur les vus t'inquiète"] },
+      { t: 'désolé désolé j\'ai vu ta story sans répondre 😭🙏', ok: false, reac: ['wsh c chill', 'je fais rarement des story jsuis pas affolée sur les vus'] },
+      { t: '*like 47 de ses anciennes photos*', ok: false, reac: ["starfoullah t'es descendu jusqu'à 2019 ??"] }] },
+  { date: 'Dimanche 13:05', heure: '13:05',
+    elle: ["j'ai faim", 'mais jsp ce que je veux', 'propose'], reacOk: ['wallah tu me connais 🥹'],
+    choix: [{ t: 'pizza ou mac and cheese, bien fromagé 🧀', ok: true }, { t: 'sushis ?', ok: true },
+      { t: 'bah choisis toi', ok: false, reac: ['je suis connue pour être indécise akhi…'] }, { t: 'une petite salade ?', ok: false, reac: ["une salade ?? t'es sérieux akhi"] }] },
+  { date: 'Samedi 23:30', heure: '23:30', contexte: 'En soirée, une fille te fixe depuis tout à l\'heure.',
+    elle: ['c qui elle ?', "elle te regarde depuis tout à l'heure 🙂"], reacOk: ['bon réflexe 😌'],
+    reacKo: ['croiser qui ?', 'en soirée de quoi ?', "appelle ta famille et préviens les de ton heure de décès et du lieu de l'enterrement", 'rabbi m3ak'],
+    choix: [{ t: 'personne, viens on bouge', ok: true }, { t: "c'est mon ex, attends je vais lui dire bonjour", ok: false }, { t: 'on est restés potes tkt', ok: false }, { t: 'elle ? elle était folle', ok: false }] },
+  { date: 'Lundi 18:20', heure: '18:20',
+    elle: ['jsuis saoulée', 'demande pas pourquoi jsais pas'],
+    reacOk: ['si je sors, que je mange et que je me balade un peu je deviens une autre femme', 'allez yallah 🥰'], reacKo: ['safi laisse tomber'],
+    choix: [{ t: "hbiba viens je te fais changer d'air", ok: true },
+      { t: "t'as tes règles ?", ok: false, reac: [{ bloque: '🚫 Aya vous a bloqué' }, { pause: 2000 }, "débloqué. c'était pour la démo. ne recommence pas"] },
+      { t: 'ok je te laisse tranquille', ok: false }, { t: '*envoie un TikTok*', ok: false }] },
+  { date: 'Mercredi 20:02', heure: '20:02',
+    elle: ["bon mes copines t'aiment pas trop", "zarma t'es bizarre"],
+    reac: ["comment ça ? c'est à moi que tu dois plaire", "elles vont s'y faire inchallah"],
+    choix: [{ t: 'tant que je te plais à toi', ok: true }, { t: 'je leur paye un resto ?', ok: false },
+      { t: "c'est quoi leurs @ ?", ok: false, reac: ["comment ça ? c'est à moi que tu dois plaire", "elles vont s'y faire inchallah", '🚩🚩🚩'] }] },
+  { date: 'Vendredi 09:14', heure: '09:14',
+    elle: ['tu sais quel jour on est ?', '🙂'],
+    reacOk: ['pas seulement des mots, une action', 'mashallah 🥹'], reacKo: ['force à toi', "c'était 21h contre le mur"],
+    choix: [{ t: "*débarque 2 h plus tard avec une surprise organisée à l'arrache*", ok: true }, { t: 'désolé 😕', ok: false }, { t: "t'aurais dû me le rappeler", ok: false }] },
+  { date: 'Premier date · 19:20', heure: '19:20', contexte: 'Premier date. Tu as 20 minutes de retard.',
+    reac: ['mdrrr c chill', "normalement j'aurai 10 min de retard de plus que toi", 'jsuis même pas encore habillée 💀'],
+    choix: [{ t: "pardon j'ai 20 min de retard 🙏", ok: true }, { t: "j'arrive avec un chocolat chaud", ok: true }, { t: '…', ok: true }] },
+]
+const BOSS = { boss: true, date: '👑 BOSS FINAL', heure: '23:59',
+  elle: [{ ecrit4: true }, 'salam', { pause: 1500 }, 'ton argent c mon argent et mon argent c mon argent', "t'en penses quoi ?"],
+  reacOk: ['bonne réponse', 'barakallahu fik 😌', 'tu peux passer au formulaire'],
+  reacKo: ["un jour on m'a dit qu'un homme effrayé de son argent c'est juste un frère oublié de la bande à picsou", "et j'ai pas rempli le formulaire pour trouver un canard", { canard: true }],
+  choix: [{ t: 'évidemment c logique', ok: true }, { t: 'tiens ma carte, le code c ton anniv', ok: true },
+    { t: 'euh… et mon argent à moi ?', ok: false }, { t: 'on fait un tableau excel des dépenses ?', ok: false }] }
+const VERDICTS = [[30, "Candidature refusée. Le gel, c'était toi ? 🚩"], [60, "Profil en attente. Délai de réponse : une demi-journée max, sinon ciao."],
+  [85, "Pas mal. Prépare les lasagnes et le chocolat chaud."], [100, "Candidat sérieux détecté. Réserve le pique-nique en bord de mer. Pas de patinoire."]]
+const MESSAGE_FINAL = "na3albo les hommes !"
+
+let resultatEpreuve = null // { score, verdict } joint au mail
+{
+  const carte = $('#epreuve-carte')
+  const melanger = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1])
+  const el = (tag, cls, texte) => { const e = document.createElement(tag); if (cls) e.className = cls; if (texte != null) e.textContent = texte; return e }
+  // le boss compte double ; la mise en situation 1 ne compte pas (c'est la blague)
+  const TOTAL = QUIZ.length + SITUATIONS.filter(s => s.choix.some(c => c.ok !== null)).length + 2
+  let points = 0, minuteur
+
+  function suivant(parent, texte, action) {
+    const zone = el('div', 'ep-suivant'), b = el('button', 'btn', texte)
+    b.type = 'button'; b.onclick = action; zone.append(b); parent.append(zone)
+    b.focus({ preventScroll: true })
+  }
+  function nouvelEcran() {
+    carte.replaceChildren()
+    if (carte.getBoundingClientRect().top < 0) carte.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+
+  function intro() {
+    nouvelEcran()
+    const c = el('div', 'ep-centre')
+    c.append(el('div', null, '📝'), el('h3', null, 'Avant de postuler, prouve que tu la connais.'),
+      el('p', null, `${QUIZ.length} questions, ${SITUATIONS.length} mises en situation et un boss final. Pas de triche.`))
+    c.firstChild.style.fontSize = '52px'
+    suivant(c, "Commencer l'épreuve", () => question(0))
+    carte.append(c)
+  }
+
+  function question(i) {
+    const q = QUIZ[i], bonne = q.rep[0]
+    nouvelEcran()
+    const haut = el('div', 'ep-haut'); haut.append(el('span', null, `Quiz · question ${i + 1}/${QUIZ.length}`), el('span', null, '⏱️ 15 s'))
+    const chrono = el('div', 'chrono court'); chrono.append(el('span'))
+    const choix = el('div', 'ep-choix')
+    carte.append(haut, chrono, el('p', 'ep-question', q.q), choix)
+    const boutons = melanger(q.rep).map(r => { const b = el('button', null, r); b.type = 'button'; b.onclick = () => repondre(r); choix.append(b); return b })
+    boutons[0].focus({ preventScroll: true })
+    minuteur = setTimeout(() => repondre(null), 15000)
+
+    function repondre(r) {
+      clearTimeout(minuteur); chrono.firstChild.style.animationPlayState = 'paused'
+      const ok = r === bonne
+      if (ok) points++
+      boutons.forEach(b => { b.disabled = true; if (b.textContent === bonne) b.classList.add('bon'); else if (b.textContent === r) b.classList.add('faux') })
+      const reac = (r && q.reacChoix?.[r]) || (!ok && q.reacFaux) || q.reac
+      const retour = el('p', 'ep-retour')
+      retour.append(el('strong', null, ok ? 'Bonne réponse ✅' : r ? 'Raté ❌' : '⏱️ Temps écoulé !'))
+      if (!ok) retour.append(` C'était : ${bonne}.`)
+      if (reac) retour.append(el('br'), reac)
+      carte.append(retour)
+      suivant(carte, i + 1 < QUIZ.length ? 'Question suivante →' : 'Passer aux mises en situation →', () => i + 1 < QUIZ.length ? question(i + 1) : situation(0))
+    }
+  }
+
+  // --- la conversation (mises en situation + boss), comme une vraie appli de messagerie ---
+  const attendre = ms => new Promise(r => setTimeout(r, ms))
+  let tel, fil, reponses, statut, compteur, scoreAff, minutes = 0, son = false, ac
+  const heure = () => `${String(Math.floor(minutes / 60) % 24).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`
+  const enBas = () => fil.scrollTo({ top: fil.scrollHeight, behavior: 'smooth' })
+  const ajouter = e => { fil.append(e); enBas(); return e }
+  function pop() { // son discret, coupé par défaut
+    if (!son) return
+    try {
+      ac ||= new AudioContext()
+      const o = ac.createOscillator(), g = ac.createGain(), t0 = ac.currentTime
+      o.frequency.setValueAtTime(880, t0); o.frequency.exponentialRampToValueAtTime(560, t0 + 0.08)
+      g.gain.setValueAtTime(0.06, t0); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.12)
+      o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + 0.13)
+    } catch { /* pas de son */ }
+  }
+
+  function construireTel() {
+    nouvelEcran(); carte.classList.add('mode-chat')
+    const haut = el('div', 'chat-haut'); compteur = el('span'); scoreAff = el('span'); haut.append(compteur, scoreAff)
+    tel = el('div', 'tel')
+    const entete = el('div', 'tel-entete'), photo = el('img'), nom = el('div', 'tel-nom', 'Aya')
+    photo.src = 'photos/avatar-3.jpg'; photo.alt = ''
+    statut = el('span', 'tel-statut', 'en ligne'); nom.append(statut)
+    const bSon = el('button', 'tel-son', '🔇'); bSon.type = 'button'; bSon.setAttribute('aria-label', 'Activer le son')
+    bSon.onclick = () => { son = !son; bSon.textContent = son ? '🔊' : '🔇'; bSon.setAttribute('aria-label', son ? 'Couper le son' : 'Activer le son'); pop() }
+    entete.append(photo, nom, bSon)
+    fil = el('div', 'tel-fil'); fil.setAttribute('role', 'log'); fil.setAttribute('aria-live', 'polite')
+    reponses = el('div', 'tel-reponses')
+    const clavier = el('div', 'clavier'); clavier.setAttribute('aria-hidden', 'true')
+    for (const rang of ['azertyuiop', 'qsdfghjklm', 'wxcvbn']) { const r = el('div'); for (const c of rang) r.append(el('span', null, c)); clavier.append(r) }
+    const esp = el('div'); esp.append(el('span', 'espace', 'espace')); clavier.append(esp)
+    tel.append(entete, fil, reponses, clavier)
+    carte.append(haut, tel)
+    carte.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+  const majScore = () => { scoreAff.textContent = `Score : ${points}` }
+
+  async function ecrire(ms) { // l'indicateur « … » et le statut « en train d'écrire… »
+    statut.textContent = 'en train d\'écrire…'
+    const b = ajouter(el('div', 'ecrit-bulle')); b.append(el('i'), el('i'), el('i'))
+    await attendre(ms); b.remove()
+  }
+  async function hesiter() { await ecrire(900); statut.textContent = 'en ligne'; await attendre(700) }
+  function bulleElle(contenu) {
+    const b = el('div', 'bulle-msg elle')
+    if (typeof contenu === 'string') b.append(contenu)
+    else b.append(contenu)
+    b.append(el('span', 'meta', heure()))
+    ajouter(b); pop(); navigator.vibrate?.(15)
+    return b
+  }
+  async function elleDit(items = []) {
+    for (const m of items) {
+      if (typeof m === 'string') {
+        if (Math.random() < 0.18) await hesiter() // parfois elle commence, s'arrête, recommence
+        await ecrire(clamp(800 + m.length * 32, 800, 2500))
+        bulleElle(m); minutes += Math.random() < 0.4 ? 1 : 0
+        await attendre(250)
+      } else if (m.pause) { statut.textContent = 'en ligne'; await attendre(m.pause) }
+      else if (m.hesite) await hesiter()
+      else if (m.ecrit4) { await ecrire(1600); statut.textContent = 'en ligne'; await attendre(700); await ecrire(1700) }
+      else if (m.systeme) { ajouter(el('div', 'systeme', m.systeme)); await attendre(900) }
+      else if (m.bloque) { statut.textContent = ''; ajouter(el('div', 'systeme bloque', m.bloque)); navigator.vibrate?.([200, 80, 200]) }
+      else if (m.canard) canard()
+      else if (m.pave) {
+        await ecrire(2500)
+        const zone = el('div', 'pave'), texte = el('div', 'pave-texte', m.pave), plus = el('button', 'lire-suite', 'Lire la suite')
+        plus.type = 'button'; plus.onclick = () => { zone.classList.add('ouvert'); plus.remove() }
+        zone.append(texte, plus); bulleElle(zone)
+      }
+    }
+    statut.textContent = 'en ligne'
+  }
+  function proposer(choix) { // les réponses en bulles cliquables, au-dessus du faux clavier
+    return new Promise(ok => {
+      reponses.replaceChildren(...choix.map(c => {
+        const b = el('button', c.continuer ? 'continuer' : null, c.t.replace(/^\*(.*)\*$/, '$1')); b.type = 'button'
+        if (/^\*.*\*$/.test(c.t)) b.style.fontStyle = 'italic'
+        b.onclick = () => { reponses.replaceChildren(); ok(c) }
+        return b
+      }))
+      reponses.firstChild.focus({ preventScroll: true })
+    })
+  }
+
+  async function situation(i) {
+    if (!tel) construireTel()
+    else tel.scrollIntoView({ behavior: 'smooth', block: 'nearest' })
+    const s = i < SITUATIONS.length ? SITUATIONS[i] : BOSS
+    compteur.textContent = s.boss ? '👑 Boss final (compte double)' : `Situation ${i + 1}/${SITUATIONS.length}`; majScore()
+    const [h, mi] = s.heure.split(':').map(Number); minutes = h * 60 + mi
+    ajouter(el('div', 'date-sep', s.date))
+    if (s.contexte) ajouter(el('div', 'contexte', s.contexte))
+    if (s.notif) { await attendre(500); ajouter(el('div', 'systeme', s.notif)); pop() }
+    await attendre(600)
+    await elleDit(s.elle)
+
+    const c = await proposer(melanger(s.choix))
+    const action = /^\*.*\*$/.test(c.t)
+    minutes += 1
+    const moi = el('div', 'bulle-msg moi' + (action ? ' action' : ''), action ? c.t.slice(1, -1) : c.t)
+    const meta = el('span', 'meta', heure() + ' '), coches = el('span', 'coches', '✓✓'); meta.append(coches); moi.append(meta)
+    ajouter(moi); pop()
+    await attendre(700)
+    coches.classList.add('vu'); statut.textContent = `vu à ${heure()}`
+    if (c.ok) points += s.boss ? 2 : 1
+    await attendre(500)
+    if (c.ok !== null) { // elle réagit sur la bulle
+      const emoji = el('span', 'reac-emoji', auHasard(c.ok ? ['❤️', '😌'] : ['💀', '🚩'])); moi.append(emoji); enBas()
+      navigator.vibrate?.(c.ok ? 30 : [60, 40, 60]); pop()
+    }
+    majScore()
+    await attendre(500)
+    await elleDit(c.reac || (c.ok === true ? s.reacOk : c.ok === false ? s.reacKo : null) || s.reac)
+
+    if (s.boss) { // fin de la conversation
+      await attendre(1200); statut.textContent = 'hors ligne'
+      await attendre(1500); bulleElle(MESSAGE_FINAL)
+      await attendre(600)
+      await proposer([{ t: 'Voir mon score →', continuer: true }])
+      return fin()
+    }
+    const dernier = i + 1 === SITUATIONS.length
+    await proposer([{ t: dernier ? 'Affronter le boss final 👑' : 'Situation suivante →', continuer: true }])
+    dernier ? boss() : situation(i + 1)
+  }
+
+  const ombre = el('div'); ombre.id = 'ombre'; document.body.append(ombre)
+  function boss() {
+    ombre.classList.add('actif'); carte.classList.add('boss')
+    navigator.vibrate?.([300, 120, 300, 120, 600])
+    dramatique()
+    tel.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    situation(SITUATIONS.length)
+  }
+  function dramatique() { // « dun dun duuun » au synthé, pas de fichier son
+    try {
+      const ac = new AudioContext(), t0 = ac.currentTime
+      ;[[0, 98, 0.3], [0.35, 92, 0.3], [0.7, 73, 1.4]].forEach(([d, f, duree]) => {
+        const o = ac.createOscillator(), g = ac.createGain()
+        o.type = 'sawtooth'; o.frequency.value = f
+        g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(0.2, t0 + d + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + duree)
+        o.connect(g).connect(ac.destination); o.start(t0 + d); o.stop(t0 + d + duree + 0.05)
+      })
+    } catch { /* pas de son, tant pis */ }
+  }
+  function canard() {
+    const c = el('div', 'canard'); c.append(el('span', null, '🦆')); document.body.append(c)
+    setTimeout(() => c.remove(), 3400)
+  }
+
+  function fin() {
+    ombre.classList.remove('actif'); carte.classList.remove('boss', 'mode-chat')
+    const pct = Math.round(points / TOTAL * 100)
+    const verdict = VERDICTS.find(([max]) => pct <= max)[1]
+    resultatEpreuve = { score: `${pct} % (${points}/${TOTAL})`, verdict }
+    $('#verrou').hidden = true; $('#form').hidden = false // le formulaire s'ouvre
+    nouvelEcran()
+    const c = el('div', 'ep-centre')
+    const rond = el('div', 'score-rond'); rond.style.setProperty('--p', pct); rond.append(el('span', null, `${pct} %`))
+    const citation = el('blockquote', 'citation')
+    citation.append(el('div', 'citation-titre', 'Son dernier message pour les candidats'), el('p', null, `« ${MESSAGE_FINAL} »`), el('footer', null, '— Aya, 2026'))
+    c.append(el('h3', null, 'Résultat de L\'Épreuve'), rond, el('p', 'verdict', verdict), citation)
+    suivant(c, 'Passer au formulaire 💌', () => $('#candidature').scrollIntoView({ behavior: 'smooth' }))
+    carte.append(c)
+    if (pct > 60) setTimeout(() => confettisSur(rond), 200)
+  }
+
+  intro()
+}
+
+// ---------- Formulaire de candidature (EmailJS) ----------
+{
+  const form = $('#form'), alerte = $('#alerte'), envoyer = $('#envoyer')
+  const DELAIS = ['Instantané', '1 h', '1 jour', 'Je réponds pas']
+  const patience = $('#c-patience')
+  patience.addEventListener('input', () => {
+    const n = +patience.value
+    $('#patience-val').textContent = `${n}/10 ${n <= 3 ? '😬' : n >= 9 ? '😇' : ''}`
+  })
+
+  function valider(f) { // renvoie { champ: message } pour chaque champ invalide
+    const e = {}
+    const txt = (k, min, max, msg) => { const v = (f[k] || '').trim(); if (v.length < min || v.length > max) e[k] = msg }
+    txt('prenom', 2, 40, 'Ton prénom (2 à 40 caractères)')
+    const age = Number(f.age)
+    if (!Number.isInteger(age) || age < 18 || age > 99) e.age = 'Entre 18 et 99 ans, merci'
+    txt('ville', 2, 60, 'Ta ville')
+    const t = Number(f.taille)
+    if (!f.taille || !Number.isFinite(t) || t < 120 || t > 230) e.taille = 'En cm, entre 120 et 230 (oui, on vérifiera)'
+    txt('reseau', 2, 60, 'Un Insta ou un Snap pour qu\'elle puisse enquêter')
+    txt('qualites', 3, 500, 'Au moins une qualité, allez')
+    txt('red_flags', 2, 500, 'Tout le monde en a. Sois honnête.')
+    txt('pourquoi', 10, 1500, 'Développe un peu (10 caractères minimum)')
+    if (!DELAIS.includes(f.delai)) e.delai = 'Choisis une réponse'
+    return e
+  }
+
+  let verrou = false // anti-double envoi, même si on clique très vite
+  const montrerAlerte = msg => { alerte.textContent = msg; alerte.hidden = false }
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault()
+    if (verrou || !resultatEpreuve) return
+    const f = Object.fromEntries(new FormData(form))
+    const err = valider(f)
+    form.querySelectorAll('.champ').forEach(c => c.classList.remove('invalide'))
+    form.querySelectorAll('.erreur').forEach(s => (s.textContent = ''))
+    for (const [k, msg] of Object.entries(err)) {
+      const champ = k === 'delai' ? $('#champ-delai') : $(`#c-${k}`).closest('.champ')
+      champ.classList.add('invalide'); champ.querySelector('.erreur').textContent = msg
+    }
+    if (Object.keys(err).length) return $(`#c-${Object.keys(err)[0]}`).focus()
+    alerte.hidden = true
+
+    const merci = () => { form.hidden = true; $('#merci').hidden = false; setTimeout(() => confettisSur($('#carte-form')), 50) }
+    if (f.site_web) return merci() // honeypot rempli = robot : on fait semblant
+    if (!EMAILJS.service || !EMAILJS.modele || !EMAILJS.cle || !window.emailjs)
+      return montrerAlerte('Le formulaire n\'est pas encore branché (identifiants EmailJS à remplir en haut du script). Voir le README.')
+
+    verrou = true; envoyer.disabled = true; envoyer.textContent = 'Envoi en cours…'
+    try {
+      await emailjs.send(EMAILJS.service, EMAILJS.modele, {
+        prenom: f.prenom.trim(), age: f.age, ville: f.ville.trim(), taille: f.taille, reseau: f.reseau.trim(),
+        qualites: f.qualites.trim(), red_flags: f.red_flags.trim(), pourquoi: f.pourquoi.trim(),
+        patience: `${f.patience}/10`, delai: f.delai, score: resultatEpreuve.score, verdict: resultatEpreuve.verdict,
+        ex_folle: f.ex_ok ? 'Certifié : aucune ex « folle »' : 'N\'a PAS coché la case 🚩',
+        date: new Date().toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' }),
+      }, { publicKey: EMAILJS.cle, limitRate: { id: 'candidature', throttle: 10000 } })
+      merci()
+    } catch (er) {
+      verrou = false; envoyer.disabled = false; envoyer.textContent = 'Envoyer ma candidature 💌'
+      montrerAlerte(er?.status === 429
+        ? 'Doucement ! Attends 10 secondes avant de réessayer.'
+        : 'L\'envoi a échoué (connexion ou service indisponible). Ta candidature n\'est pas perdue : réessaie dans un instant.')
+    }
+  })
+}
+</script>
+</body>
+</html>
